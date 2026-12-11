@@ -4,551 +4,763 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>박원의 가족 여행</title>
-<meta name="description" content="2026년 12월 12일(토) 세종 → 서울 가족 나들이: 서울로봇인공지능과학관, 서울시립과학관, 결혼식, 광화문 서울윈터페스티벌">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<meta name="description" content="2026년 12월 12일(토) 박원이네 서울 탐험! 로봇과학관, 시립과학관, 결혼식, 광화문 겨울 축제까지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f3ee; --paper:#fffdf9; --ink:#1d2330; --ink2:#4b5263; --mute:#8a8f9c;
-  --line:#e4ded3; --navy:#16324f; --teal:#1f8a83; --coral:#e8604c; --gold:#e3a33b;
-  --green:#2f9e5b; --purple:#7a5cc7; --sky:#3b82c4;
-  --shadow:0 1px 2px rgba(22,50,79,.06),0 8px 24px rgba(22,50,79,.08);
-  --r:16px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#11151c; --paper:#181e28; --ink:#eef1f6; --ink2:#b9c0cc; --mute:#7f8796;
-    --line:#2a3240; --navy:#9cc3ea; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#11151c; --paper:#181e28; --ink:#eef1f6; --ink2:#b9c0cc; --mute:#7f8796;
-  --line:#2a3240; --navy:#9cc3ea; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  --ink:#1f1d3a; --ink2:#4a4870; --bg:#fff7e1; --paper:#ffffff;
+  --sky:#46c3f5; --sky2:#8fdcff; --sun:#ffd23f; --orange:#ff9f1c; --pink:#ff5d8f;
+  --mint:#2ec4b6; --green:#3ccf6e; --grape:#8a5cf6; --blue:#3a86ff; --red:#ef476f; --line5:#8b50a4;
+  --r:22px; --pop:0 6px 0 var(--ink);
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  -webkit-font-smoothing:antialiased;line-height:1.55}
-a{color:var(--teal)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.6;overflow-x:hidden;
+  background-image:radial-gradient(#ffe7a8 1.5px,transparent 1.6px);background-size:26px 26px}
+h1,h2,h3,.jua,button,.btn{font-family:"Jua","Apple SD Gothic Neo",sans-serif;font-weight:400}
+a{color:var(--blue)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+section{margin:44px 0;position:relative}
+.sec-title{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.sec-title .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:30px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);flex:none}
+.sec-title h2{margin:0;font-size:clamp(26px,4.4vw,36px);line-height:1.1}
+.sec-title p{margin:2px 0 0;color:var(--ink2);font-size:15px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--pop)}
+.btn{appearance:none;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:18px;padding:10px 18px;border-radius:16px;
+  box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s;display:inline-flex;gap:8px;align-items:center}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.go{background:var(--pink);color:#fff}
+.btn.y{background:var(--sun)}
+.btn.m{background:var(--mint);color:#fff}
 
-/* HERO */
-.hero{background:linear-gradient(135deg,#16324f 0%,#1f5a7a 55%,#1f8a83 100%);color:#fff;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(circle at 85% 20%,rgba(255,255,255,.16) 0 2px,transparent 3px) 0 0/38px 38px,
-  radial-gradient(circle at 20% 80%,rgba(255,255,255,.10) 0 1.5px,transparent 2.5px) 0 0/27px 27px;opacity:.6;pointer-events:none}
-.hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:34px}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;
-  background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
-.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.12;margin:14px 0 8px;font-weight:800;letter-spacing:-.02em}
-.hero p.sub{margin:0;font-size:clamp(15px,2.2vw,18px);opacity:.92}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 11px;border-radius:999px}
-.route-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px;font-size:14px;font-weight:600}
-.route-strip span.dot{opacity:.6}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .7s ease,transform .7s cubic-bezier(.2,1.6,.4,1)}
+.rv.in{opacity:1;transform:none}
 
-/* LAYOUT */
-section{margin:28px 0}
-h2{font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
-h2 small{font-size:13px;font-weight:500;color:var(--mute);margin-left:6px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+/* ================= HERO ================= */
+.hero{position:relative;min-height:640px;overflow:hidden;border-bottom:4px solid var(--ink);
+  background:linear-gradient(180deg,#2b6fd6 0%,#46c3f5 45%,#b8ecff 75%,#e9fbff 100%)}
+#snow{position:absolute;inset:0;pointer-events:none;z-index:3}
+.sun{position:absolute;right:8%;top:56px;width:110px;height:110px;border-radius:50%;background:var(--sun);
+  box-shadow:0 0 0 14px rgba(255,210,63,.35),0 0 0 30px rgba(255,210,63,.15);animation:sunpulse 3s ease-in-out infinite}
+.sun::after{content:"😎";position:absolute;inset:0;display:grid;place-items:center;font-size:54px}
+@keyframes sunpulse{50%{box-shadow:0 0 0 22px rgba(255,210,63,.35),0 0 0 44px rgba(255,210,63,.12)}}
+.cloud{position:absolute;background:#fff;border-radius:60px;opacity:.95;animation:drift linear infinite;z-index:1}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:150%;left:12%;top:-60%}
+.cloud::after{width:40%;height:120%;right:12%;top:-40%}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 260px))}}
+.skyline{position:absolute;left:0;right:0;bottom:118px;height:170px;z-index:2}
+.road{position:absolute;left:0;right:0;bottom:0;height:120px;background:#4d4b6b;z-index:2;border-top:5px solid var(--ink)}
+.road::before{content:"";position:absolute;left:0;right:0;top:54px;height:8px;
+  background:repeating-linear-gradient(90deg,#ffd23f 0 60px,transparent 60px 120px);animation:lane .6s linear infinite}
+@keyframes lane{to{background-position:-120px 0}}
+.herocar{position:absolute;bottom:26px;z-index:4;width:190px;animation:carrun 9s linear infinite}
+.herocar svg{width:100%;animation:bump .35s ease-in-out infinite alternate}
+@keyframes carrun{0%{left:-220px}100%{left:calc(100% + 40px)}}
+@keyframes bump{to{transform:translateY(-4px) rotate(-1deg)}}
+.hero-inner{position:relative;z-index:5;padding-top:56px;text-align:center}
+.date-badge{display:inline-flex;gap:8px;align-items:center;background:var(--sun);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);
+  padding:6px 16px;border-radius:999px;font-family:"Jua";font-size:18px;animation:wiggle 2.4s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.title{font-size:clamp(48px,11vw,104px);line-height:1;margin:18px 0 10px;color:#fff;
+  text-shadow:0 5px 0 var(--ink),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 -3px 0 var(--ink),4px 6px 0 var(--ink),-4px 6px 0 var(--ink)}
+.title span{display:inline-block;animation:letterIn .8s cubic-bezier(.2,1.8,.4,1) both, float 3s ease-in-out infinite}
+.title span:nth-child(odd){color:#fff}.title span:nth-child(even){color:#ffe066}
+@keyframes letterIn{from{transform:translateY(-140px) scale(.3) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{50%{transform:translateY(-8px)}}
+.subtitle{font-family:"Jua";font-size:clamp(18px,3vw,24px);color:#fff;text-shadow:0 3px 0 rgba(31,29,58,.55);margin:0 0 18px}
+.countdown{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.cd{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:6px 12px;min-width:74px}
+.cd b{display:block;font-family:"Jua";font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd small{font-size:13px;color:var(--ink2)}
+.robo-hero{position:absolute;left:4%;top:180px;z-index:5;width:130px;animation:hover 2.6s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-14px) rotate(4deg)}}
+.bubble{position:absolute;left:0;top:-70px;width:200px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 12px;
+  font-family:"Jua";font-size:15px;box-shadow:0 4px 0 var(--ink)}
+.bubble::after{content:"";position:absolute;left:40px;bottom:-14px;border:10px solid transparent;border-top-color:var(--ink)}
+@media (max-width:820px){.robo-hero{display:none}.sun{width:80px;height:80px;top:24px}.sun::after{font-size:38px}}
 
-/* MAP */
-.mapgrid{display:grid;grid-template-columns:1fr 340px;gap:16px}
-@media (max-width:900px){.mapgrid{grid-template-columns:1fr}}
-#map{height:560px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#dfe7ee;position:relative}
-@media (max-width:600px){#map{height:420px}}
-.mapbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;font-size:14px;
-  padding:9px 14px;border-radius:12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.btn:hover{border-color:var(--teal)}
-.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
-:root[data-theme="dark"] .btn.primary{color:#0f1720}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0f1720}}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{border:0;background:var(--paper);color:var(--ink2);font:inherit;font-size:13px;font-weight:600;padding:9px 11px;cursor:pointer}
-.seg button.on{background:var(--teal);color:#fff}
-.progress{flex:1;min-width:140px;height:8px;background:var(--line);border-radius:99px;position:relative;cursor:pointer}
-.progress i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--teal),var(--coral));border-radius:99px;width:0}
-.engine{font-size:12px;color:var(--mute);margin-top:8px}
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-46px;position:relative;z-index:6}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:14px;text-align:center}
+.stat .e{font-size:34px;display:inline-block;animation:spinPop 4s ease-in-out infinite}
+.stat:nth-child(2) .e{animation-delay:.6s}.stat:nth-child(3) .e{animation-delay:1.2s}.stat:nth-child(4) .e{animation-delay:1.8s}
+@keyframes spinPop{0%,80%,100%{transform:none}88%{transform:scale(1.35) rotate(-12deg)}94%{transform:scale(1.1) rotate(10deg)}}
+.stat b{display:block;font-family:"Jua";font-size:30px;line-height:1.1}
+.stat small{color:var(--ink2);font-size:14px}
 
-.side{display:flex;flex-direction:column;gap:12px}
-.clock{padding:16px 18px}
-.clock .t{font-size:44px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
-.clock .d{font-size:13px;color:var(--mute);margin-top:4px}
-.now{padding:16px 18px}
-.now .lbl{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.04em}
-.now .ttl{font-size:18px;font-weight:700;margin:4px 0 6px}
-.now .txt{font-size:14px;color:var(--ink2)}
+/* ================= SIMULATOR ================= */
+.sim{display:grid;grid-template-columns:1fr 330px;gap:18px}
+@media (max-width:960px){.sim{grid-template-columns:1fr}}
+.mapbox{position:relative;border:4px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 8px 0 var(--ink);background:#cfe9f7}
+#map{height:600px}
+@media (max-width:600px){#map{height:470px}}
+.hud{position:absolute;left:12px;top:12px;z-index:50;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none;max-width:calc(100% - 70px)}
+.chip{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 10px;font-family:"Jua";font-size:17px;box-shadow:0 3px 0 var(--ink);display:flex;gap:6px;align-items:center}
+.chip.clock{font-size:26px;background:var(--sun)}
+.batt{width:58px;height:22px;border:3px solid var(--ink);border-radius:6px;position:relative;background:#fff}
+.batt::after{content:"";position:absolute;right:-7px;top:4px;width:4px;height:8px;background:var(--ink);border-radius:0 2px 2px 0}
+.batt i{position:absolute;left:2px;top:2px;bottom:2px;border-radius:3px;background:var(--green);transition:width .3s,background .3s}
+.chip.charging{animation:chargeGlow .8s ease-in-out infinite alternate}
+@keyframes chargeGlow{to{background:#d9ffe6;transform:scale(1.06)}}
+.popup{position:absolute;left:50%;bottom:16px;z-index:60;width:min(460px,calc(100% - 24px));transform:translate(-50%,140%);
+  transition:transform .55s cubic-bezier(.2,1.6,.4,1);padding:14px 16px 12px;pointer-events:none}
+.popup.show{transform:translate(-50%,0)}
+.popup .top{display:flex;gap:12px;align-items:center}
+.popup .em{font-size:44px;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;border:3px solid var(--ink);flex:none;animation:jelly 1s ease both}
+@keyframes jelly{0%{transform:scale(0)}40%{transform:scale(1.25,.8)}60%{transform:scale(.85,1.15)}80%{transform:scale(1.06,.95)}100%{transform:none}}
+.popup h3{margin:0;font-size:23px;line-height:1.15}
+.popup .tm{font-family:"Jua";color:var(--pink);font-size:16px}
+.popup ul{margin:8px 0 0;padding-left:20px;font-size:14.5px}
+.popup li{margin:2px 0}
+.arrive{position:absolute;left:50%;top:38%;z-index:70;transform:translate(-50%,-50%) scale(0);font-family:"Jua";font-size:54px;color:#fff;
+  text-shadow:0 4px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 -3px 0 var(--ink);pointer-events:none;white-space:nowrap}
+.arrive.go{animation:arriveBoom 1.4s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes arriveBoom{0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg)}30%{transform:translate(-50%,-50%) scale(1.15) rotate(4deg)}70%{transform:translate(-50%,-50%) scale(1) rotate(0)}100%{transform:translate(-50%,-80%) scale(.9);opacity:0}}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.speed{display:inline-flex;border:3px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 4px 0 var(--ink)}
+.speed button{border:0;background:#fff;font-size:16px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.speed button.on{background:var(--grape);color:#fff}
+.prog{flex:1;min-width:160px;height:22px;border:3px solid var(--ink);border-radius:999px;background:#fff;position:relative;cursor:pointer;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(45deg,var(--pink) 0 12px,var(--orange) 12px 24px);
+  animation:stripes 1s linear infinite}
+@keyframes stripes{to{background-position:34px 0}}
+.toggle{font-family:"Jua";display:flex;gap:6px;align-items:center;font-size:16px}
+.stamps{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px;align-items:center}
+.stamps .lbl{font-family:"Jua";font-size:18px;margin-right:4px}
+.stamp{width:60px;height:60px;border-radius:50%;border:3px dashed #b9b6d3;display:grid;place-items:center;font-size:28px;filter:grayscale(1);opacity:.45;position:relative;transition:all .3s}
+.stamp small{position:absolute;bottom:-20px;font-size:11px;white-space:nowrap;font-family:"Jua";color:var(--ink2)}
+.stamp.got{filter:none;opacity:1;border:3px solid var(--ink);background:#fff3c4;animation:stampIn .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes stampIn{0%{transform:scale(2.4) rotate(-40deg);opacity:0}60%{transform:scale(.85) rotate(8deg);opacity:1}100%{transform:rotate(-6deg)}}
+.side{display:flex;flex-direction:column;gap:14px}
+.guide{padding:14px;display:flex;gap:12px;align-items:flex-start;background:#e8f8ff}
+.guide svg{width:74px;flex:none;animation:hover 2.4s ease-in-out infinite}
+.guide .say{font-family:"Jua";font-size:17px;line-height:1.45}
+.guide .say small{display:block;font-family:"Gowun Dodum";font-size:14px;color:var(--ink2);margin-top:4px}
 .legs{padding:8px}
-.legbtn{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);
-  font:inherit;padding:9px 10px;border-radius:10px;cursor:pointer}
-.legbtn:hover,.legbtn.on{background:color-mix(in srgb,var(--teal) 12%,transparent)}
-.legbtn .sw{width:12px;height:12px;border-radius:50%;margin-top:5px;flex:none}
-.legbtn b{font-size:14px;display:block}
-.legbtn small{font-size:12px;color:var(--mute)}
+.legs .h{font-family:"Jua";font-size:17px;padding:6px 10px}
+.legbtn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;font-family:"Gowun Dodum";font-size:14px;
+  padding:8px 10px;border-radius:14px;cursor:pointer;color:var(--ink);transition:background .2s,transform .2s}
+.legbtn:hover{background:#fff3c4;transform:translateX(4px)}
+.legbtn.on{background:#ffe0eb;transform:translateX(6px)}
+.legbtn .m{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:18px;border:2px solid var(--ink);flex:none}
+.legbtn b{font-family:"Jua";font-weight:400;font-size:16px;display:block}
 
-/* map markers */
-.pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;
-  box-shadow:0 3px 8px rgba(0,0,0,.28);border:2px solid #fff}
-.pin span{transform:rotate(45deg);color:#fff;font-weight:800;font-size:14px;font-family:inherit}
-.pinlabel{position:absolute;left:38px;top:4px;white-space:nowrap;background:rgba(255,255,255,.95);color:#1d2330;font-size:12px;font-weight:700;
-  padding:3px 8px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-.car{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;
-  box-shadow:0 0 0 4px rgba(232,96,76,.35),0 4px 12px rgba(0,0,0,.3);transition:box-shadow .3s}
-.car.stay{animation:pulse 1.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,138,131,.6),0 4px 12px rgba(0,0,0,.3)}100%{box-shadow:0 0 0 18px rgba(31,138,131,0),0 4px 12px rgba(0,0,0,.3)}}
-.leaflet-container{font-family:inherit}
+/* car marker */
+.carm{width:54px;height:54px;display:grid;place-items:center;position:relative}
+.carm .ring{position:absolute;inset:0;border-radius:50%;background:rgba(255,93,143,.25);animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.carm .body{width:40px;height:40px;transition:transform .15s linear;filter:drop-shadow(0 3px 0 rgba(31,29,58,.6))}
+.carm .emo{font-size:30px;line-height:1;filter:drop-shadow(0 3px 0 rgba(31,29,58,.4));animation:walkb .35s ease-in-out infinite alternate}
+@keyframes walkb{to{transform:translateY(-4px)}}
+.pin{position:relative;width:46px;height:46px}
+.pin .b{width:46px;height:46px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.pin .b span{transform:rotate(45deg);font-size:22px}
+.pin .t{position:absolute;left:52px;top:8px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:1px 8px;font-family:"Jua";font-size:14px;white-space:nowrap}
+.pin.bounce .b{animation:pinB .7s ease 2}
+@keyframes pinB{50%{transform:rotate(-45deg) translate(8px,-8px) scale(1.2)}}
+.stn{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--line5);position:relative}
+.stn b{position:absolute;left:16px;top:-5px;font-family:"Jua";font-weight:400;font-size:12px;background:rgba(255,255,255,.9);padding:0 5px;border-radius:6px;white-space:nowrap;color:var(--line5)}
 
-/* TIMELINE */
-.tl{position:relative;padding:8px 0 8px 0}
-.tl-item{display:grid;grid-template-columns:96px 28px 1fr;gap:0 12px;padding:10px 0}
-@media (max-width:560px){.tl-item{grid-template-columns:72px 22px 1fr}}
-.tl-time{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;padding-top:2px;font-size:15px}
-.tl-time small{display:block;font-weight:500;color:var(--mute);font-size:12px}
-.tl-rail{position:relative;display:flex;justify-content:center}
-.tl-rail::before{content:"";position:absolute;top:0;bottom:-20px;width:2px;background:var(--line)}
-.tl-item:last-child .tl-rail::before{display:none}
-.tl-dot{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;border:3px solid var(--paper)}
-.tl-dot.move{width:14px;height:14px;margin-top:4px;background:var(--mute)!important}
-.tl-body{padding:14px 16px}
-.tl-body h3{margin:0 0 4px;font-size:17px}
-.tl-body p{margin:4px 0;color:var(--ink2);font-size:14px}
-.tl-move{font-size:14px;color:var(--ink2);padding:2px 0 4px}
-.tl-move b{color:var(--ink)}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:4px}
-.tag.warn{background:#fde8e4;color:#b3392a}
-.tag.ok{background:#e1f3ea;color:#22764a}
-.tag.info{background:#e3eefa;color:#245d97}
-.tag.ev{background:#efe9fb;color:#5a3fa8}
-:root[data-theme="dark"] .tag.warn{background:#4a2420;color:#ffb3a8}
-:root[data-theme="dark"] .tag.ok{background:#1d3a2b;color:#9fe0bb}
-:root[data-theme="dark"] .tag.info{background:#1d2e44;color:#a8cdf3}
-:root[data-theme="dark"] .tag.ev{background:#2e2544;color:#cbb8f5}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.warn{background:#4a2420;color:#ffb3a8}
-:root:not([data-theme="light"]) .tag.ok{background:#1d3a2b;color:#9fe0bb}
-:root:not([data-theme="light"]) .tag.info{background:#1d2e44;color:#a8cdf3}
-:root:not([data-theme="light"]) .tag.ev{background:#2e2544;color:#cbb8f5}}
-.navbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.navbtns a{font-size:12px;font-weight:700;text-decoration:none;padding:5px 10px;border-radius:8px;border:1px solid var(--line);color:var(--ink)}
-.navbtns a.nv{background:#03c75a;border-color:#03c75a;color:#fff}
+/* ================= PLACES (flip) ================= */
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.flip{perspective:1200px;height:400px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,1.4,.4,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--pop);overflow:hidden}
+.front{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--ink)}
+.front .big{font-size:92px;line-height:1;animation:float 2.6s ease-in-out infinite}
+.front h3{font-size:27px;margin:14px 0 4px;line-height:1.15}
+.front p{margin:0;font-size:15px}
+.front .tap{margin-top:14px;font-family:"Jua";background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;animation:wiggle 2s infinite}
+.back{transform:rotateY(180deg);background:#fff;padding:16px 18px;overflow:auto}
+.back h3{margin:0 0 6px;font-size:21px}
+.back ul{margin:6px 0;padding-left:18px;font-size:14px}
+.back li{margin:3px 0}
+.fact{background:#fff3c4;border:2px dashed var(--ink);border-radius:14px;padding:8px 10px;font-size:14px;margin-top:8px}
+.fact b{font-family:"Jua";font-weight:400}
 
-/* PARKING */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.pcard{padding:16px}
-.pcard h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:center}
-.pcard h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.row{display:flex;gap:8px;font-size:14px;padding:4px 0;border-top:1px dashed var(--line)}
-.row:first-of-type{border-top:0}
-.row .k{flex:none;width:62px;color:var(--mute);font-weight:600}
-.row .v{color:var(--ink2)}
+/* ================= STAGE MAP (timeline) ================= */
+.stage-wrap{position:relative;padding-left:70px}
+.stage-road{position:absolute;left:24px;top:0;bottom:0;width:22px;background:#4d4b6b;border:3px solid var(--ink);border-radius:12px}
+.stage-road::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#ffd23f 0 18px,transparent 18px 36px)}
+.stage-car{position:absolute;left:12px;top:0;width:46px;height:46px;display:grid;place-items:center;font-size:34px;z-index:3;transition:top .15s linear;
+  filter:drop-shadow(0 3px 0 rgba(31,29,58,.5))}
+.stage{position:relative;margin:0 0 22px;padding:14px 16px}
+.stage::before{content:"";position:absolute;left:-46px;top:22px;width:22px;height:22px;border-radius:50%;background:var(--c,#fff);border:3px solid var(--ink)}
+.stage .lv{display:inline-block;font-family:"Jua";font-size:14px;background:var(--c,#eee);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;margin-right:6px}
+.stage h3{display:inline;font-size:22px}
+.stage .t{font-family:"Jua";color:var(--pink);font-size:18px;margin-left:6px}
+.stage p{margin:6px 0 0;font-size:15px;color:var(--ink2)}
+.stage .tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:"Jua";font-size:13px;padding:2px 10px;border-radius:999px;border:2px solid var(--ink);background:#fff}
+.tag.w{background:#ffd6de}.tag.e{background:#dcfce7}.tag.i{background:#dbeafe}.tag.s{background:#ede4ff}
+.move{margin:-8px 0 18px;font-family:"Jua";font-size:16px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.move .mi{font-size:22px;display:inline-block;animation:bump .5s ease-in-out infinite alternate}
+.navb{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.navb a{font-family:"Jua";font-size:13px;text-decoration:none;padding:4px 10px;border-radius:10px;border:2px solid var(--ink);color:var(--ink);background:#fff;box-shadow:0 2px 0 var(--ink)}
+.navb a.nv{background:#03c75a;color:#fff}
 
-/* EV */
-.evbox{padding:18px}
-.evflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
-.evstep{border:1px solid var(--line);border-radius:12px;padding:12px}
-.evstep b{display:block;font-size:14px}
-.evstep span{font-size:13px;color:var(--ink2)}
-.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px;display:flex}
-.bar i{display:block;height:100%}
+/* ================= CHARGE ================= */
+.charge{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.cs{padding:16px}
+.cs .hd{display:flex;gap:10px;align-items:center}
+.cs .hd .bolt{width:52px;height:52px;border-radius:16px;border:3px solid var(--ink);display:grid;place-items:center;font-size:28px;flex:none;animation:boltz 1.6s ease-in-out infinite}
+@keyframes boltz{0%,100%{transform:none}10%{transform:rotate(-12deg) scale(1.1)}20%{transform:rotate(10deg)}30%{transform:none}}
+.cs h3{margin:0;font-size:20px;line-height:1.2}
+.cs .row{display:flex;gap:8px;font-size:14px;padding:5px 0;border-top:2px dotted #d6d3ea}
+.cs .row:first-of-type{border-top:0}
+.cs .k{font-family:"Jua";width:52px;flex:none;color:var(--ink2)}
+.bigbatt{height:46px;border:4px solid var(--ink);border-radius:12px;position:relative;margin:14px 8px 6px 0;background:#fff;overflow:hidden}
+.bigbatt::after{content:"";position:absolute;right:-10px;top:12px;width:6px;height:14px;background:var(--ink)}
+.bigbatt i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3ccf6e,#9be564);width:0;transition:width 1.8s cubic-bezier(.2,1,.3,1)}
+.bigbatt span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Jua";font-size:20px}
+.bchart{padding:16px}
+.bline{display:flex;align-items:flex-end;gap:8px;height:170px;margin-top:12px}
+.bbar{flex:1;background:linear-gradient(0deg,#3ccf6e,#9be564);border:3px solid var(--ink);border-radius:10px 10px 4px 4px;position:relative;height:0;transition:height 1.2s cubic-bezier(.2,1.4,.4,1)}
+.bbar.low{background:linear-gradient(0deg,#ff9f1c,#ffd23f)}
+.bbar b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:"Jua";font-weight:400;font-size:14px;white-space:nowrap}
+.blbl{display:flex;gap:8px;margin-top:6px}
+.blbl span{flex:1;text-align:center;font-size:12px;font-family:"Jua";color:var(--ink2);line-height:1.2}
 
-.checks{padding:18px;columns:2 300px;column-gap:28px}
-.checks li{break-inside:avoid;margin:0 0 10px;font-size:14px;color:var(--ink2)}
-.checks li b{color:var(--ink)}
-.note{font-size:13px;color:var(--mute)}
-.src{padding:16px 18px;font-size:13px}
-.src a{display:inline-block;margin:2px 10px 2px 0}
-footer{padding:28px 0 46px;color:var(--mute);font-size:13px;text-align:center}
-.theme-toggle{position:absolute;right:16px;top:16px;z-index:2;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;
-  border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+/* ================= QUIZ ================= */
+.quiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.q{padding:16px}
+.q h3{margin:0 0 10px;font-size:20px}
+.q .opts{display:flex;flex-direction:column;gap:8px}
+.q button{font-size:16px;text-align:left;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.q button.ok{background:#bff3cf;animation:jelly .6s}
+.q button.no{background:#ffd0da;animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.q .why{font-size:14px;margin-top:8px;min-height:20px}
+
+/* ================= CHECKLIST ================= */
+.checks{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ck{display:flex;gap:10px;align-items:center;padding:10px 12px;border:3px solid var(--ink);border-radius:16px;background:#fff;cursor:pointer;font-size:15px;transition:transform .2s,background .2s}
+.ck .bx{width:30px;height:30px;border:3px solid var(--ink);border-radius:9px;display:grid;place-items:center;font-size:20px;flex:none;background:#fff}
+.ck.on{background:#dcfce7;transform:rotate(-1deg)}
+.ck.on .bx{background:var(--green);animation:jelly .5s}
+.ck.on .bx::after{content:"✔";color:#fff;font-family:"Jua"}
+.ck.on .tx{text-decoration:line-through;text-decoration-thickness:2px}
+.allset{font-family:"Jua";font-size:22px;text-align:center;margin-top:12px;min-height:30px}
+
+.notice{padding:14px 16px;font-size:14px;background:#fff}
+.notice b{font-family:"Jua";font-weight:400}
+.src a{display:inline-block;margin:2px 10px 2px 0;font-size:13px}
+footer{text-align:center;padding:30px 0 50px;font-family:"Jua";color:var(--ink2)}
+footer .wave{font-size:34px;display:inline-block;animation:wave 1.4s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-12deg)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9999}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+<canvas id="fx"></canvas>
 
+<!-- ================= HERO ================= -->
 <header class="hero">
-  <button class="theme-toggle" id="themeBtn" aria-label="밝기 모드 전환">🌓</button>
-  <div class="wrap">
-    <span class="eyebrow">🚗 2026. 12. 12 (토) · 당일치기</span>
-    <h1>박원의 가족 여행</h1>
-    <p class="sub">세종에서 출발해 로봇·과학관을 돌고, 결혼식 축하 후 광화문 겨울 축제까지</p>
-    <div class="chips">
-      <span class="chip">☀️ 맑음 · 최저 -2° / 최고 6°</span>
-      <span class="chip">🛣 총 약 380km</span>
-      <span class="chip">⏱ 07:00 출발 → 22:30 귀가(예상)</span>
-      <span class="chip">⚡ 전기차 충전 계획 포함</span>
-    </div>
-    <div class="route-strip">
-      <span>세종</span><span class="dot">→</span><span>로봇인공지능과학관</span><span class="dot">→</span><span>서울시립과학관</span><span class="dot">→</span><span>로봇인공지능과학관</span><span class="dot">→</span><span>베뉴비안 웨딩홀</span><span class="dot">→</span><span>광화문</span><span class="dot">→</span><span>세종</span>
-    </div>
+  <canvas id="snow"></canvas>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="cloud" style="top:70px;width:150px;height:44px;animation-duration:38s"></div>
+  <div class="cloud" style="top:150px;width:110px;height:34px;animation-duration:27s;animation-delay:-12s"></div>
+  <div class="cloud" style="top:40px;width:90px;height:28px;animation-duration:46s;animation-delay:-30s"></div>
+  <div class="cloud" style="top:220px;width:130px;height:38px;animation-duration:33s;animation-delay:-20s"></div>
+
+  <svg class="skyline" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 170 L0 110 Q120 40 240 100 Q330 60 420 110 L420 170Z" fill="#6cc48a" stroke="#1f1d3a" stroke-width="4"/>
+    <path d="M780 170 L780 120 Q900 50 1020 105 Q1110 70 1200 100 L1200 170Z" fill="#5bb37b" stroke="#1f1d3a" stroke-width="4"/>
+    <!-- 남산타워 -->
+    <g transform="translate(300,10)"><rect x="18" y="40" width="8" height="120" fill="#fff" stroke="#1f1d3a" stroke-width="3"/><ellipse cx="22" cy="50" rx="20" ry="9" fill="#ff5d8f" stroke="#1f1d3a" stroke-width="3"/><rect x="20" y="0" width="4" height="40" fill="#1f1d3a"/><circle cx="22" cy="0" r="5" fill="#ffd23f" stroke="#1f1d3a" stroke-width="2"><animate attributeName="r" values="4;7;4" dur="1.2s" repeatCount="indefinite"/></circle></g>
+    <!-- 빌딩들 -->
+    <g stroke="#1f1d3a" stroke-width="3">
+      <rect x="430" y="60" width="60" height="110" fill="#8a5cf6"/><rect x="495" y="90" width="48" height="80" fill="#3a86ff"/>
+      <rect x="548" y="40" width="54" height="130" fill="#ff9f1c"/><rect x="690" y="70" width="58" height="100" fill="#2ec4b6"/>
+    </g>
+    <g fill="#ffe066"><rect x="442" y="75" width="10" height="10"/><rect x="465" y="75" width="10" height="10"/><rect x="442" y="100" width="10" height="10"/><rect x="465" y="100" width="10" height="10"/>
+      <rect x="560" y="55" width="10" height="10"/><rect x="580" y="55" width="10" height="10"/><rect x="560" y="80" width="10" height="10"/><rect x="580" y="105" width="10" height="10"/>
+      <rect x="702" y="85" width="10" height="10"/><rect x="725" y="85" width="10" height="10"/><rect x="702" y="110" width="10" height="10"/></g>
+    <!-- 광화문 -->
+    <g transform="translate(608,78)" stroke="#1f1d3a" stroke-width="3">
+      <rect x="0" y="40" width="78" height="52" fill="#f4e1c1"/><path d="M-8 42 L39 18 L86 42Z" fill="#3c8d5a"/><path d="M4 22 L39 2 L74 22Z" fill="#3c8d5a"/>
+      <rect x="10" y="26" width="58" height="12" fill="#e63946"/><path d="M28 92 L28 66 Q39 54 50 66 L50 92Z" fill="#4d4b6b"/>
+    </g>
+    <!-- 로봇 -->
+    <g transform="translate(860,40)" stroke="#1f1d3a" stroke-width="3"><rect x="10" y="20" width="44" height="40" rx="10" fill="#cfe9f7"/><circle cx="24" cy="40" r="5" fill="#1f1d3a"/><circle cx="42" cy="40" r="5" fill="#1f1d3a"/><line x1="32" y1="20" x2="32" y2="6"/><circle cx="32" cy="5" r="5" fill="#ff5d8f"/><rect x="16" y="62" width="32" height="40" rx="6" fill="#2ec4b6"/></g>
+  </svg>
+  <div class="road" aria-hidden="true"></div>
+  <div class="herocar" aria-hidden="true">
+    <svg viewBox="0 0 200 100"><g stroke="#1f1d3a" stroke-width="5" stroke-linejoin="round">
+      <path d="M18 66 L28 40 Q36 26 56 26 L124 26 Q142 26 154 40 L172 56 Q188 58 188 70 L188 76 L12 76 L12 70 Q12 66 18 66Z" fill="#ff5d8f"/>
+      <path d="M44 44 L56 32 L92 32 L92 50 L40 50Z" fill="#bdefff"/><path d="M100 32 L124 32 Q136 32 146 44 L150 50 L100 50Z" fill="#bdefff"/>
+      <circle cx="52" cy="78" r="16" fill="#1f1d3a"/><circle cx="52" cy="78" r="6" fill="#fff"/><circle cx="148" cy="78" r="16" fill="#1f1d3a"/><circle cx="148" cy="78" r="6" fill="#fff"/></g>
+      <text x="100" y="66" font-size="16" text-anchor="middle" font-family="Jua" fill="#fff">⚡EV</text></svg>
+  </div>
+  <div class="robo-hero" aria-hidden="true">
+    <div class="bubble" id="heroBubble">안녕! 나는 여행 가이드 로보야 🤖</div>
+    <svg viewBox="0 0 120 140" id="roboSvg"></svg>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="date-badge">📅 2026년 12월 12일 토요일 · 당일치기 탐험</span>
+    <h1 class="title" id="title" aria-label="박원의 가족 여행"></h1>
+    <p class="subtitle">로봇 만나고 🤖 토네이도 보고 🌪️ 축하하고 💒 반짝반짝 광화문까지 🎄</p>
+    <div class="countdown" id="cd"></div><br>
+    <button class="btn go" id="startBtn" style="font-size:22px;padding:12px 26px">🚀 여행 출발! 따라가 보기</button>
   </div>
 </header>
 
 <main class="wrap">
 
-<section>
-  <h2>이동 동선 애니메이션 <small>재생을 누르면 하루 일정이 시간 순서대로 움직여요</small></h2>
-  <div class="mapgrid">
+<div class="stats">
+  <div class="card stat rv"><span class="e">🚗</span><b><span class="cnt" data-to="362">0</span>km</b><small>운전 거리</small></div>
+  <div class="card stat rv"><span class="e">🚇</span><b><span class="cnt" data-to="12">0</span>정거장</b><small>5호선 왕복</small></div>
+  <div class="card stat rv"><span class="e">🗺️</span><b><span class="cnt" data-to="4">0</span>곳</b><small>탐험 장소</small></div>
+  <div class="card stat rv"><span class="e">⚡</span><b><span class="cnt" data-to="2">0</span>번</b><small>충전 정류장</small></div>
+</div>
+
+<!-- ================= SIMULATOR ================= -->
+<section id="simSec">
+  <div class="sec-title rv"><div class="ico" style="background:var(--sky)">🗺️</div><div><h2>여행 시뮬레이터</h2><p>재생을 누르면 우리 차가 하루 동선을 진짜처럼 달려요!</p></div></div>
+  <div class="sim">
     <div>
-      <div id="map" role="application" aria-label="이동 동선 지도"></div>
-      <div class="mapbar">
-        <button class="btn primary" id="playBtn">▶ 재생</button>
-        <button class="btn" id="resetBtn" title="처음으로">⟲</button>
-        <div class="seg" id="speedSeg" aria-label="재생 속도">
-          <button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button><button data-s="4">4×</button>
+      <div class="mapbox rv">
+        <div id="map"></div>
+        <div class="hud">
+          <div class="chip clock" id="hClock">07:00</div>
+          <div class="chip" id="hMode">🚗 운전</div>
+          <div class="chip" id="hBatt"><div class="batt"><i id="battFill" style="width:100%"></i></div><span id="battTxt">100%</span></div>
+          <div class="chip" id="hOdo">🛣️ 0km</div>
         </div>
-        <div class="progress" id="prog" aria-label="진행 막대"><i></i></div>
-        <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="followChk" checked> 카메라 따라가기</label>
+        <div class="arrive" id="arrive">도착! 🎉</div>
+        <div class="card popup" id="popup"></div>
       </div>
-      <div class="engine" id="engineNote"></div>
+      <div class="ctrl">
+        <button class="btn go" id="playBtn">▶ 출발!</button>
+        <button class="btn y" id="resetBtn" title="처음으로">⟲ 처음</button>
+        <div class="speed" id="speed"><button data-s="0.5">느리게</button><button data-s="1" class="on">보통</button><button data-s="2">빠르게</button><button data-s="4">슝!</button></div>
+        <div class="prog" id="prog"><i></i></div>
+        <label class="toggle"><input type="checkbox" id="follow" checked> 🎥 카메라 따라가기</label>
+      </div>
+      <div class="card stamps" id="stamps"><span class="lbl">🏅 여행 스탬프</span></div>
+      <div style="font-size:13px;color:var(--ink2);margin-top:12px" id="engineNote"></div>
     </div>
     <div class="side">
-      <div class="card clock"><div class="t" id="clock">07:00</div><div class="d" id="clockSub">12월 12일 토요일 · 출발 준비</div></div>
-      <div class="card now"><div class="lbl" id="nowLbl">지금</div><div class="ttl" id="nowTtl">세종 출발</div><div class="txt" id="nowTxt">완충 상태로 출발하는 걸 권장해요.</div></div>
-      <div class="card legs" id="legList"></div>
+      <div class="card guide rv"><svg viewBox="0 0 120 140" class="roboMini"></svg><div class="say" id="guideSay">출발 버튼을 누르면 내가 길을 안내해 줄게! 🚀<small>박원아, 오늘은 신나는 서울 탐험 날이야!</small></div></div>
+      <div class="card legs rv" id="legs"><div class="h">🧭 구간 바로가기</div></div>
     </div>
   </div>
 </section>
 
+<!-- ================= PLACES ================= -->
 <section>
-  <h2>시간표 <small>이동 시간은 토요일 기준 예상치예요. 출발 전 네이버 지도로 실시간 확인하세요</small></h2>
-  <div class="tl" id="timeline"></div>
+  <div class="sec-title rv"><div class="ico" style="background:var(--sun)">🎒</div><div><h2>오늘의 탐험 장소</h2><p>카드를 눌러서 뒤집어 보세요! 재미있는 정보가 숨어 있어요</p></div></div>
+  <div class="places" id="places"></div>
+</section>
+
+<!-- ================= STAGES ================= -->
+<section id="stageSec">
+  <div class="sec-title rv"><div class="ico" style="background:var(--pink)">🏁</div><div><h2>탐험 스테이지 (시간표)</h2><p>스크롤을 내리면 자동차가 따라 내려와요. 이동 시간은 예상치예요!</p></div></div>
+  <div class="stage-wrap" id="stageWrap"><div class="stage-road"></div><div class="stage-car" id="stageCar">🚙</div></div>
+</section>
+
+<!-- ================= CHARGE ================= -->
+<section>
+  <div class="sec-title rv"><div class="ico" style="background:var(--green)">⚡</div><div><h2>주차 & 충전 스테이션</h2><p>전기차 배터리를 챙기는 우리 가족 작전!</p></div></div>
+  <div class="card bchart rv">
+    <div class="jua" style="font-size:20px">🔋 배터리 예상 그래프 <span style="font-family:Gowun Dodum;font-size:14px;color:var(--ink2)">(겨울철 400km 주행 가능 차량 기준 예시예요)</span></div>
+    <div class="bline" id="bline"></div><div class="blbl" id="blbl"></div>
+  </div>
+  <div class="charge" id="charge" style="margin-top:18px"></div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section>
+  <div class="sec-title rv"><div class="ico" style="background:var(--grape)">❓</div><div><h2>로보의 탐험 퀴즈</h2><p>가기 전에 풀어 보면 더 재밌어요!</p></div></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section>
+  <div class="sec-title rv"><div class="ico" style="background:var(--orange)">✅</div><div><h2>준비물 체크!</h2><p>다 체크하면 깜짝 선물이 나와요</p></div></div>
+  <div class="card checks rv" id="checks"></div>
+  <div class="allset" id="allset"></div>
 </section>
 
 <section>
-  <h2>주차 안내</h2>
-  <div class="pgrid" id="parking"></div>
-</section>
-
-<section>
-  <h2>전기차 충전 계획 <small>하루 총 주행 약 380km</small></h2>
-  <div class="card evbox">
-    <div style="font-size:14px;color:var(--ink2)">
-      겨울철에는 주행 가능 거리가 평소보다 20~30% 줄 수 있어요. 대부분의 전기차는 한 번 완충으로 하루를 버티기 어려우니, <b>대기 시간이 긴 곳에서 나눠 충전</b>하는 계획이에요.
-    </div>
-    <div class="bar" aria-hidden="true">
-      <i style="width:43%;background:var(--navy)"></i><i style="width:3%;background:var(--teal)"></i><i style="width:7%;background:var(--coral)"></i><i style="width:3%;background:var(--gold)"></i><i style="width:44%;background:var(--purple)"></i>
-    </div>
-    <div class="note" style="margin-top:6px">세종→창동 약 165km · 과학관 왕복 약 10km · 창동→신길 약 28km · 신길→광화문 약 9km · 광화문→세종 약 165km</div>
-    <div class="evflow">
-      <div class="evstep"><span class="tag ev">① 출발 전</span><b>집에서 100% 완충</b><span>저속 완충 후 출발하면 오전 일정은 충분해요.</span></div>
-      <div class="evstep"><span class="tag ev">② 08:05 (선택)</span><b>안성휴게소 서울방향</b><span>경부고속도로 휴게소 급속·초급속 충전기. 잔량 50% 미만이면 15분 충전.</span></div>
-      <div class="evstep"><span class="tag ev">③ 낮 (대안)</span><b>창동역 공영주차장 급속</b><span>로봇과학관 바로 옆. 공영주차장 충전 시 1시간 주차요금 면제. 급속구역은 장시간 주차 금지라 충전 후 이동하세요.</span></div>
-      <div class="evstep"><span class="tag ev">④ 19:00</span><b>세종로 공영주차장</b><span>광화문 축제 보는 동안 충전. 충전기 위치는 안내가 적어 관리사무소(엘리베이터 옆)에 문의하세요.</span></div>
-      <div class="evstep"><span class="tag ev">⑤ 귀가 길</span><b>안성휴게소 부산방향</b><span>잔량이 부족하면 귀가 전 15~20분 보충.</span></div>
-    </div>
-    <p class="note" style="margin:12px 0 0">충전기 고장·대기 상황은 실시간으로 바뀌어요. 출발 전 <a href="https://ev.or.kr" target="_blank" rel="noopener">무공해차 통합누리집</a>이나 충전 앱으로 확인하세요.</p>
+  <div class="card notice rv">
+    <p style="margin:0 0 6px"><b>🚨 어른들이 꼭 볼 것</b></p>
+    <ul style="margin:0;padding-left:18px">
+      <li><b>17:00 결혼식이 빠듯해요.</b> 로봇과학관 체험이 16:10에 끝나고 신길까지 토요일 오후 45~55분 걸려요. 끝나자마자 출발!</li>
+      <li><b>로봇과학관 예약 체험</b>은 매번 1층 안내데스크에서 명찰을 받아야 입장돼요. 예약 후 불참하면 6개월간 예약이 제한돼요.</li>
+      <li><b>안성휴게소 충전은 꼭!</b> 건너뛰면 귀가 때 배터리가 10% 안팎까지 떨어질 수 있어요. 급속충전구역은 충전 시작 1시간 안에 차를 옮겨야 해요(완속은 14시간).</li>
+      <li><b>여의도한강공원 2주차장 충전기</b>는 "일부 한강공원 주차장에 있음"까지만 확인됐어요. 운영사 케이엠파크(02-747-5645)에 미리 물어보세요.</li>
+      <li><b>광화문 개막식은 18:00 시작</b>이라 후반부부터 보게 돼요. 개막 당일이라 지하철역·광장이 붐벼요. 아이 손 꼭 잡기!</li>
+      <li><b>세종~안성 고속도로는 아직 미개통</b>(2027년 3월 목표)이에요. 서울세종고속도로는 안성~구리 구간만 달려요.</li>
+    </ul>
   </div>
 </section>
 
 <section>
-  <h2>꼭 챙길 것</h2>
-  <ul class="card checks" id="checks">
-    <li><b>로봇과학관 명찰</b> — 예약 체험은 매번 1층 안내데스크에서 예약 확인 후 명찰을 받아야 입장돼요. 10:20, 15:20쯤 도착하세요. 예약 후 불참하면 6개월간 예약이 제한돼요.</li>
-    <li><b>17:00 결혼식이 가장 빠듯해요</b> — 16:10 체험이 끝나면 바로 출발하세요. 축의금 봉투는 아침에 미리 준비해 두면 좋아요.</li>
-    <li><b>서울시립과학관은 음식 반입 금지</b> — 점심은 과학관 밖 주변 식당에서 드세요. 일부 체험은 1층 G전시실 발권기에서 티켓을 뽑아요.</li>
-    <li><b>광화문 개막식은 18:00 시작</b> — 결혼식 뒤 도착하면 후반부부터 보게 돼요. 개막 당일이라 주변 도로 통제·혼잡이 예상돼요.</li>
-    <li><b>방한 준비</b> — 저녁 광화문은 영하권이에요. 아이 장갑·목도리·핫팩을 챙기세요.</li>
-    <li><b>서울광장 스케이트장은 12월 18일 개장</b> — 이번 토요일엔 이용할 수 없어요.</li>
-    <li><b>세종~안성 고속도로는 아직 미개통</b> — 내비게이션이 옛 정보로 안내하지 않는지 확인하세요.</li>
-    <li><b>월요일 휴관 시설</b> — 토요일이라 두 과학관 모두 정상 운영(09:30~17:30)이에요.</li>
-  </ul>
-</section>
-
-<section>
-  <h2>지도 설정 안내</h2>
-  <div class="card src">
-    <p style="margin:0 0 8px">이 페이지는 <b>네이버 지도 API 키</b>가 있으면 네이버 지도로, 없으면 오픈스트리트맵으로 같은 애니메이션을 보여줘요. 각 장소의 <b>네이버 지도 길찾기</b> 버튼은 키 없이도 바로 작동해요.</p>
-    <p style="margin:0" class="note">네이버 지도로 바꾸려면: 네이버 클라우드 플랫폼 콘솔 → Maps → Application 등록 → Web 서비스 URL에 이 페이지 주소(예: https://아이디.github.io) 추가 → 받은 Client ID를 index.html 맨 아래 <code>NAVER_KEY_ID</code>에 넣거나, 주소 뒤에 <code>?naver=Client ID</code>를 붙이면 돼요. 경로선은 실제 도로를 단순화한 개략 경로예요.</p>
-  </div>
-</section>
-
-<section>
-  <h2>참고 자료</h2>
-  <div class="card src">
-    <a href="https://mediahub.seoul.go.kr/archives/2015427" target="_blank" rel="noopener">서울로봇인공지능과학관 예약·주차</a>
+  <div class="card notice src rv">
+    <b>📚 참고 자료</b><br>
+    <a href="https://mediahub.seoul.go.kr/archives/2015427" target="_blank" rel="noopener">로봇인공지능과학관 예약·주차</a>
+    <a href="https://mediahub.seoul.go.kr/archives/2019438" target="_blank" rel="noopener">서울 이색 과학관 2곳</a>
+    <a href="https://mediahub.seoul.go.kr/archives/2020228" target="_blank" rel="noopener">서울시립과학관 겨울 나들이</a>
     <a href="https://science.seoul.go.kr/guide/en/user" target="_blank" rel="noopener">서울시립과학관 이용 안내</a>
-    <a href="https://www.iwedding.co.kr/enterprise/info/1143599004" target="_blank" rel="noopener">베뉴비안 웨딩홀 정보</a>
+    <a href="https://www.yugacrew.com/news/seoul-science-center-snack-exhibition-2026" target="_blank" rel="noopener">과자 특별기획전</a>
+    <a href="https://www.iwedding.co.kr/enterprise/info/1143599004" target="_blank" rel="noopener">베뉴비안 웨딩홀</a>
+    <a href="https://hangang.seoul.go.kr/www/contents/752.do?mid=475" target="_blank" rel="noopener">여의도한강공원 주차정보</a>
+    <a href="https://coolitlab.co.kr/%EC%97%AC%EC%9D%98%EB%8F%84-%EC%A3%BC%EC%B0%A8%EC%9E%A5-%EC%B4%9D%EC%A0%95%EB%A6%AC-%F0%9F%85%BF%EF%B8%8F-%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90-ifc%EB%AA%B0-%EC%B5%9C%EC%A0%80%EA%B0%80-%EC%9A%94/" target="_blank" rel="noopener">여의도 주차장 정리(여의나루역 거리)</a>
     <a href="https://news.seoul.go.kr/culture/archives/535603" target="_blank" rel="noopener">2026 서울윈터페스티벌</a>
+    <a href="https://mediahub.seoul.go.kr/archives/2020258" target="_blank" rel="noopener">전기차 충전구역 주차 규칙</a>
     <a href="https://news.bizwatch.co.kr/article/real_estate/2026/06/10/0028" target="_blank" rel="noopener">안성~세종 고속도로 개통 일정</a>
-    <a href="https://www.sisul.or.kr/open_content/parking/guidance/fee_dust.jsp" target="_blank" rel="noopener">서울시설공단 공영주차장 요금</a>
-    <a href="https://mediahub.seoul.go.kr/archives/2000150" target="_blank" rel="noopener">서울시 공영주차장 급속충전기</a>
-    <a href="https://www.bizhankook.com/articles/12444.html" target="_blank" rel="noopener">세종로 공영주차장 충전기</a>
+    <a href="https://zdnet.co.kr/view/?no=20210326133939" target="_blank" rel="noopener">안성휴게소 초급속 충전소</a>
+    <p style="margin:8px 0 0;color:var(--ink2)">지도 경로선은 실제 도로를 단순화한 그림이에요. 출발 전 네이버 지도 길안내로 실시간 확인하세요.</p>
   </div>
 </section>
 </main>
 
-<footer>Made for 박원 가족 · 2026. 12 · 일정·요금은 방문 전 각 기관 공지를 다시 확인하세요</footer>
+<footer><span class="wave">👋</span><br>박원이네 서울 탐험 · 2026. 12. 12 · 즐거운 하루 보내요!</footer>
 
 <script>
 /* ===================== 설정 ===================== */
-// 네이버 지도 Client ID (NCP Maps). 비워두면 오픈스트리트맵을 써요. 주소 뒤 ?naver=키 로도 지정 가능.
-const NAVER_KEY_ID = "9m79l7nxt2";
+const NAVER_KEY_ID = "9m79l7nxt2"; // 네이버 클라우드 Maps Client ID (주소 뒤 ?naver=키 로도 바꿀 수 있어요)
 
-/* ===================== 데이터 ===================== */
-const C = {navy:'#16324f',teal:'#1f8a83',coral:'#e8604c',gold:'#e3a33b',green:'#2f9e5b',purple:'#7a5cc7',sky:'#3b82c4'};
+/* ===================== 장소 ===================== */
 const P = {
-  home:  {name:'세종 (출발·도착)', short:'세종', lat:36.5040, lng:127.2652, color:C.navy, n:'집'},
-  rest:  {name:'안성휴게소 (서울방향)', short:'안성휴게소', lat:37.0005, lng:127.1735, color:C.gold, n:'☕'},
-  raim:  {name:'서울로봇인공지능과학관', short:'로봇과학관', lat:37.6527, lng:127.0503, color:C.teal, n:'1'},
-  ssc:   {name:'서울시립과학관', short:'시립과학관', lat:37.6402, lng:127.0768, color:C.green, n:'2'},
-  wed:   {name:'베뉴비안 웨딩홀', short:'베뉴비안', lat:37.5003, lng:126.9098, color:C.coral, n:'3'},
-  gwh:   {name:'광화문광장 · 세종로 공영주차장', short:'광화문', lat:37.5722, lng:126.9768, color:C.purple, n:'4'}
+  home:{name:'우리집 (세종)', short:'세종', emoji:'🏠', color:'#3a86ff', lat:36.5040, lng:127.2652},
+  rest:{name:'안성휴게소 (서울방향)', short:'안성휴게소', emoji:'⚡', color:'#ffd23f', lat:37.0005, lng:127.1735},
+  raim:{name:'서울로봇인공지능과학관', short:'로봇과학관', emoji:'🤖', color:'#2ec4b6', lat:37.6527, lng:127.0503},
+  ssc: {name:'서울시립과학관', short:'시립과학관', emoji:'🌪️', color:'#3ccf6e', lat:37.6402, lng:127.0768},
+  wed: {name:'베뉴비안 웨딩홀', short:'베뉴비안', emoji:'💒', color:'#ff5d8f', lat:37.5003, lng:126.9098},
+  park:{name:'여의도한강공원 2주차장', short:'한강 주차장', emoji:'🅿️', color:'#8a5cf6', lat:37.5288, lng:126.9360},
+  yst: {name:'여의나루역 (5호선)', short:'여의나루역', emoji:'🚇', color:'#8b50a4', lat:37.5271, lng:126.9329},
+  gwh: {name:'광화문광장', short:'광화문', emoji:'🎄', color:'#ef476f', lat:37.5722, lng:126.9768}
 };
-// 개략 경로 (실제 도로를 단순화)
-const LEGS = [
-  {id:'L1', from:'home', to:'rest', dep:420, arr:485, km:85, road:'세종 → 경부고속도로(서울방향)', color:C.navy,
-   path:[[36.5040,127.2652],[36.5480,127.2950],[36.6090,127.3330],[36.6500,127.3500],[36.7300,127.2700],[36.8200,127.1900],[36.9100,127.1600],[37.0005,127.1735]]},
-  {id:'L2', from:'rest', to:'raim', dep:500, arr:560, km:80, road:'안성 → 서울세종고속도로(구리방향) → 동부간선도로', color:C.navy,
-   path:[[37.0005,127.1735],[37.0300,127.2100],[37.0450,127.2800],[37.1500,127.2950],[37.2400,127.2700],[37.3300,127.2450],[37.4300,127.2000],[37.5200,127.1650],[37.5850,127.1300],[37.6100,127.0900],[37.6300,127.0650],[37.6527,127.0503]]},
-  {id:'L3', from:'raim', to:'ssc', dep:675, arr:690, km:5, road:'창동 → 하계동 (약 5km)', color:C.teal,
-   path:[[37.6527,127.0503],[37.6505,127.0570],[37.6460,127.0640],[37.6420,127.0710],[37.6402,127.0768]]},
-  {id:'L4', from:'ssc', to:'raim', dep:895, arr:910, km:5, road:'하계동 → 창동 (약 5km)', color:C.green,
-   path:[[37.6402,127.0768],[37.6420,127.0710],[37.6460,127.0640],[37.6505,127.0570],[37.6527,127.0503]]},
-  {id:'L5', from:'raim', to:'wed', dep:972, arr:1022, km:28, road:'동부간선 → 강변북로 → 여의도 → 신길', color:C.coral,
-   path:[[37.6527,127.0503],[37.6200,127.0610],[37.5850,127.0560],[37.5550,127.0450],[37.5400,127.0200],[37.5310,126.9900],[37.5280,126.9600],[37.5250,126.9350],[37.5130,126.9180],[37.5003,126.9098]]},
-  {id:'L6', from:'wed', to:'gwh', dep:1100, arr:1135, km:9, road:'여의도 → 마포대교 → 공덕 → 광화문', color:C.purple,
-   path:[[37.5003,126.9098],[37.5150,126.9250],[37.5300,126.9400],[37.5440,126.9510],[37.5600,126.9650],[37.5680,126.9730],[37.5722,126.9768]]},
-  {id:'L7', from:'gwh', to:'home', dep:1230, arr:1350, km:165, road:'광화문 → 경부고속도로(부산방향) → 세종', color:C.sky, dash:true,
-   path:[[37.5722,126.9768],[37.5400,126.9980],[37.5000,127.0250],[37.4600,127.0400],[37.3900,127.1000],[37.2600,127.1000],[37.1300,127.1000],[37.0005,127.1735],[36.8200,127.1900],[36.6500,127.3500],[36.5480,127.2950],[36.5040,127.2652]]}
-];
-// 체류(머무는 곳) 정보
-const STAYS = [
-  {at:'home', s:420, e:420, lbl:'출발 준비', ttl:'세종 출발', txt:'완충 상태로 07:00 출발해요. 경부고속도로를 타고 안성 방향으로 갑니다.'},
-  {at:'rest', s:485, e:500, lbl:'휴게소', ttl:'안성휴게소 휴식 (선택)', txt:'화장실·간식 15분. 배터리 50% 미만이면 급속 충전을 함께 해요.'},
-  {at:'raim', s:560, e:675, lbl:'체험 ①', ttl:'서울로봇인공지능과학관', txt:'09:30 개관 → 1층 자유관람 → 10:20 명찰 수령 → 10:30~11:10 예약 체험.'},
-  {at:'ssc',  s:690, e:895, lbl:'관람 + 점심', ttl:'서울시립과학관', txt:'다이나믹 토네이도 쇼, 지진 체험, 과자 특별전. 점심은 과학관 밖 식당에서.'},
-  {at:'raim', s:910, e:972, lbl:'체험 ②', ttl:'서울로봇인공지능과학관 (재방문)', txt:'15:20 명찰 수령 → 15:30~16:10 예약 체험. 끝나면 바로 출발!'},
-  {at:'wed',  s:1022, e:1100, lbl:'결혼식', ttl:'베뉴비안 웨딩홀', txt:'17:00 예식(60분 분리예식) 후 식사. 주차 1.5시간 무료.'},
-  {at:'gwh',  s:1135, e:1230, lbl:'겨울 축제', ttl:'광화문 서울윈터페스티벌', txt:'개막식 후반부·서울라이트 광화문·광화문 마켓. 주차하며 충전.'},
-  {at:'home', s:1350, e:1350, lbl:'도착', ttl:'세종 도착', txt:'수고 많았어요! 즐거운 하루 끝.'}
-];
+const STATIONS=[['여의나루',37.5271,126.9329],['마포',37.5396,126.9459],['공덕',37.5437,126.9516],['애오개',37.5535,126.9568],['충정로',37.5597,126.9637],['서대문',37.5658,126.9665],['광화문',37.5710,126.9765]];
+const SUB_PATH=STATIONS.map(s=>[s[1],s[2]]).concat([[37.5722,126.9768]]);
+const naverLink=p=>'https://map.naver.com/p/search/'+encodeURIComponent(p.name.replace(/ \(.+\)/,''));
+const naverNav=p=>'nmap://navigation?dlat='+p.lat+'&dlng='+p.lng+'&dname='+encodeURIComponent(p.short)+'&appname='+encodeURIComponent(location.hostname||'family-trip');
 
-const TIMELINE = [
-  {t:'07:00', p:'home', h:'세종 출발', body:['집에서 <b>100% 완충</b> 후 출발해요.','경로: 경부고속도로 → 안성 → 서울세종고속도로(구리방향) → 동부간선도로'], tags:[['ev','충전 완료 후 출발']]},
-  {move:'약 85km · 1시간 5분', p:'rest'},
-  {t:'08:05', t2:'~08:20', p:'rest', h:'안성휴게소 (서울방향)', body:['화장실·간식 휴식 15분.','배터리 50% 미만이면 급속·초급속 충전기 이용.'], tags:[['ev','충전 선택']]},
-  {move:'약 80km · 1시간 · 서울세종고속도로 구리방향', p:'raim'},
-  {t:'09:20', t2:'~11:10', p:'raim', h:'서울로봇인공지능과학관', body:['09:30 개관과 함께 1층 자유관람 (로봇·AI 정원, 로봇개 시연).','<b>10:20</b> 1층 안내데스크에서 예약 확인·명찰 수령','<b>10:30~11:10 예약 체험 ①</b>'], tags:[['info','09:30 개관'],['ok','예약 완료']]},
-  {move:'약 5km · 15분', p:'ssc'},
-  {t:'11:30', t2:'~14:50', p:'ssc', h:'서울시립과학관', body:['상설전시 + 다이나믹 토네이도 쇼 + 지진 체험.','특별전 『겉은 바삭하게, 속은 과학으로』(과자 속 과학).','<b>12:30쯤 점심</b> — 관내 음식 반입 금지라 주변 식당 이용.'], tags:[['info','관람료 어린이 1,000원·성인 2,000원'],['warn','주차 공간 협소']]},
-  {move:'약 5km · 15분 (여유 있게 14:55 출발)', p:'raim'},
-  {t:'15:10', t2:'~16:10', p:'raim', h:'서울로봇인공지능과학관 (재방문)', body:['<b>15:20</b> 명찰 수령','<b>15:30~16:10 예약 체험 ②</b>','체험이 끝나면 <b>바로 출발</b>하세요.'], tags:[['ok','예약 완료']]},
-  {move:'약 28km · 45~55분 · 동부간선 → 강변북로 → 여의도', p:'wed', warn:true},
-  {t:'17:00', t2:'~18:15', p:'wed', h:'베뉴비안 웨딩홀 결혼식', body:['서울 영등포구 신길로 89 (신풍역 4번 출구 1분)','60분 분리예식 후 뷔페 식사.'], tags:[['warn','도착 빠듯 · 5~10분 지연 가능'],['info','주차 1.5시간 무료']]},
-  {move:'약 9km · 35분 (개막 당일 혼잡)', p:'gwh'},
-  {t:'19:00', t2:'~20:30', p:'gwh', h:'광화문 서울윈터페스티벌', body:['통합 개막식(18:00 시작) 후반부 · 빛 퍼레이드·점등 후 분위기.','서울라이트 광화문 미디어파사드, 광화문 마켓 구경.','세종로 공영주차장에 주차하며 충전.'], tags:[['ev','충전'],['warn','도로 통제·만차 가능']]},
-  {move:'약 165km · 2시간 (필요 시 안성휴게소 부산방향 충전)', p:'home'},
-  {t:'22:30', p:'home', h:'세종 도착', body:['수고 많았어요!'], tags:[]}
+/* ===================== 하루 장면 =====================
+   t0,t1 = 분(0시 기준). km = 운전 거리. batt = 체류 중 충전량(%) */
+const SEQ = [
+ {type:'stay',at:'home',t0:420,t1:420,dur:2.4,say:'출발~! 오늘은 서울 탐험 날! 벨트 꼭 매자 🚗',
+   pop:{h:'우리집 출발!',tm:'07:00',li:['전기차를 100% 완충하고 출발해요','경부고속도로 → 안성 방향으로 달려요']}},
+ {type:'move',mode:'car',from:'home',to:'rest',t0:420,t1:485,km:85,road:'세종 → 경부고속도로(서울방향)',color:'#3a86ff',
+   path:[[36.5040,127.2652],[36.5600,127.2780],[36.6300,127.2700],[36.7200,127.2350],[36.8100,127.1950],[36.9000,127.1650],[37.0005,127.1735]],
+   say:'고속도로 달리는 중! 창밖에 산이 보이니? ⛰️'},
+ {type:'stay',at:'rest',t0:485,t1:505,dur:3.2,batt:16,stamp:true,say:'⚡ 충전 타임! 화장실 다녀오고 간식 하나 골라 볼까?',
+   pop:{h:'안성휴게소 충전 스테이션',tm:'08:05 ~ 08:25 · 20분 충전',li:['급속·초급속 충전기로 배터리 쭉쭉 ⚡','이 충전은 꼭! 귀가 때 배터리가 넉넉해져요','급속 충전은 1시간 안에 차를 옮겨야 해요']}},
+ {type:'move',mode:'car',from:'rest',to:'raim',t0:505,t1:565,km:80,road:'서울세종고속도로(구리방향) → 동부간선도로',color:'#3a86ff',
+   path:[[37.0005,127.1735],[37.0300,127.2100],[37.0450,127.2800],[37.1500,127.2950],[37.2400,127.2700],[37.3300,127.2450],[37.4300,127.2000],[37.5200,127.1650],[37.5850,127.1300],[37.6100,127.0900],[37.6300,127.0650],[37.6527,127.0503]],
+   say:'제한속도 120km 고속도로를 지나 서울로 들어가요! 🏙️'},
+ {type:'stay',at:'raim',t0:565,t1:675,dur:4.2,stamp:true,say:'🤖 로봇 친구들 만나러 왔어! 10:30에 첫 번째 체험이야!',
+   pop:{h:'서울로봇인공지능과학관',tm:'09:25 도착 · 체험① 10:30~11:10',li:['09:30 문 열면 1층 로봇·AI 정원 구경','4발 로봇개가 계단도 척척 올라가요 🐕','10:20 1층 데스크에서 명찰 받기!']}},
+ {type:'move',mode:'car',from:'raim',to:'ssc',t0:675,t1:690,km:5,road:'창동 → 하계동',color:'#2ec4b6',
+   path:[[37.6527,127.0503],[37.6505,127.0570],[37.6460,127.0640],[37.6420,127.0710],[37.6402,127.0768]],say:'다음은 회오리바람을 만나러 가자 🌪️'},
+ {type:'stay',at:'ssc',t0:690,t1:895,dur:4.2,stamp:true,say:'🌪️ 토네이도 쇼에서 풍선 던지기 해 보자! 점심도 맛있게!',
+   pop:{h:'서울시립과학관',tm:'11:30 ~ 14:55 · 점심 포함',li:['다이나믹 토네이도 쇼 · 지진 체험','새 특별전: 과자는 왜 바삭할까? 🍪','관내 음식 반입 금지 → 점심은 밖에서']}},
+ {type:'move',mode:'car',from:'ssc',to:'raim',t0:895,t1:910,km:5,road:'하계동 → 창동',color:'#3ccf6e',
+   path:[[37.6402,127.0768],[37.6420,127.0710],[37.6460,127.0640],[37.6505,127.0570],[37.6527,127.0503]],say:'두 번째 로봇 체험하러 다시 출발!'},
+ {type:'stay',at:'raim',t0:910,t1:972,dur:3.4,say:'🤖 두 번째 체험 시작! 15:30~16:10. 끝나면 바로 출발해야 해!',
+   pop:{h:'로봇과학관 다시 방문!',tm:'15:10 도착 · 체험② 15:30~16:10',li:['15:20 명찰 받기','체험이 끝나면 바로 차로! 🏃']}},
+ {type:'move',mode:'car',from:'raim',to:'wed',t0:972,t1:1022,km:28,road:'동부간선 → 강변북로 → 여의도 → 신길',color:'#ff5d8f',
+   path:[[37.6527,127.0503],[37.6200,127.0610],[37.5850,127.0560],[37.5550,127.0450],[37.5400,127.0200],[37.5310,126.9900],[37.5280,126.9600],[37.5250,126.9350],[37.5130,126.9180],[37.5003,126.9098]],
+   say:'서둘러~ 결혼식에 늦으면 안 돼! 한강을 따라 달려요 🌉'},
+ {type:'stay',at:'wed',t0:1022,t1:1100,dur:3.6,stamp:true,say:'💒 신랑 신부님 축하해요! 박수 짝짝짝 👏',
+   pop:{h:'베뉴비안 웨딩홀',tm:'17:00 결혼식 · 식사 후 18:20 출발',li:['신풍역 4번 출구 바로 앞','주차 300대 · 1시간 30분 무료','뷔페 식사 맛있게 냠냠 🍽️']}},
+ {type:'move',mode:'car',from:'wed',to:'park',t0:1100,t1:1115,km:4,road:'신길 → 여의대방로 → 마포대교 남단',color:'#8a5cf6',
+   path:[[37.5003,126.9098],[37.5050,126.9150],[37.5130,126.9240],[37.5200,126.9290],[37.5260,126.9330],[37.5288,126.9360]],say:'차는 한강 주차장에 쉬게 하고 지하철 타자! 🚇'},
+ {type:'stay',at:'park',t0:1115,t1:1120,dur:2.6,batt:20,stamp:true,say:'🅿️ 주차 완료! 충전기가 있으면 꽂아 두고 가요 ⚡',
+   pop:{h:'여의도한강공원 2주차장',tm:'18:35 주차 · 21:10 출차',li:['마포대교 남단 · 170면 · 06:00~24:00','30분 2,000원 + 10분당 300원','충전기 위치는 운영사에 미리 확인!']}},
+ {type:'move',mode:'walk',from:'park',to:'yst',t0:1120,t1:1128,km:0,road:'걸어서 여의나루역 2번 출구 (약 5분)',color:'#8a5cf6',
+   path:[[37.5288,126.9360],[37.5281,126.9348],[37.5275,126.9338],[37.5271,126.9329]],say:'걸어서 역으로! 손 꼭 잡고 가요 🚶'},
+ {type:'move',mode:'subway',from:'yst',to:'gwh',t0:1128,t1:1145,km:0,road:'5호선 여의나루 → 광화문 (6정거장, 환승 없음)',color:'#8b50a4',path:SUB_PATH,
+   say:'5호선 출발! 마포·공덕·애오개·충정로·서대문 지나 광화문! 🚇'},
+ {type:'stay',at:'gwh',t0:1145,t1:1245,dur:4.6,stamp:true,say:'🎄 우와! 반짝반짝 서울윈터페스티벌이야! 세종대왕님 안녕하세요!',
+   pop:{h:'광화문 서울윈터페스티벌',tm:'19:05 ~ 20:45',li:['개막식(18:00~) 빛 퍼레이드·점등식 분위기','서울라이트 광화문 미디어파사드 ✨','광화문 마켓 구경 · 세종대왕 동상 인사']}},
+ {type:'move',mode:'subway',from:'gwh',to:'yst',t0:1245,t1:1262,km:0,road:'5호선 광화문 → 여의나루',color:'#8b50a4',path:SUB_PATH.slice().reverse(),say:'지하철 타고 주차장으로 돌아가요 😴'},
+ {type:'move',mode:'walk',from:'yst',to:'park',t0:1262,t1:1270,km:0,road:'걸어서 주차장으로',color:'#8a5cf6',
+   path:[[37.5271,126.9329],[37.5275,126.9338],[37.5281,126.9348],[37.5288,126.9360]],say:'자동차야 기다렸지? 🚙'},
+ {type:'move',mode:'car',from:'park',to:'home',t0:1275,t1:1395,km:155,road:'여의도 → 경부고속도로(부산방향) → 세종',color:'#3a86ff',
+   path:[[37.5288,126.9360],[37.5180,126.9500],[37.5150,126.9800],[37.5120,127.0050],[37.4900,127.0300],[37.4600,127.0400],[37.3900,127.1000],[37.2600,127.1000],[37.1300,127.1000],[37.0005,127.1735],[36.9000,127.1650],[36.8100,127.1950],[36.7200,127.2350],[36.6300,127.2700],[36.5600,127.2780],[36.5040,127.2652]],
+   say:'집으로 출발~ 차에서 쿨쿨 자도 돼 😴🌙'},
+ {type:'stay',at:'home',t0:1395,t1:1395,dur:3,stamp:true,say:'🏠 집에 도착! 오늘 정말 멋진 탐험이었어. 수고했어 박원! 🌟',
+   pop:{h:'세종 도착!',tm:'23:15쯤',li:['오늘 탐험 스탬프를 모두 모았어요 🏅','충전 상태를 확인하고 푹 자기 😴']}}
 ];
+const CONS=0.25; // %/km (겨울철 예시)
+(function(){let b=100,odo=0,t=0;SEQ.forEach(s=>{s.b0=b;s.o0=odo;
+  if(s.type==='move'){s.dur=s.mode==='car'?Math.min(8,Math.max(2.8,1.4+Math.sqrt(s.km)*0.62)):(s.mode==='walk'?2.2:4.6);b-=s.km*CONS;odo+=s.km;}
+  else{b=Math.min(100,b+(s.batt||0));}
+  s.b1=b;s.o1=odo;s.start=t;t+=s.dur;});SEQ.total=t;})();
+SEQ.forEach(s=>{if(s.type==='move'){s.cum=[0];for(let i=1;i<s.path.length;i++)s.cum.push(s.cum[i-1]+hav(s.path[i-1],s.path[i]));s.len=s.cum[s.cum.length-1]||1;}});
+function hav(a,b){const R=6371,r=Math.PI/180,dA=(b[0]-a[0])*r,dB=(b[1]-a[1])*r;const x=Math.sin(dA/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dB/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+function along(s,f){const d=f*s.len;let i=1;while(i<s.cum.length-1&&s.cum[i]<d)i++;const a=s.path[i-1],b=s.path[i],seg=(s.cum[i]-s.cum[i-1])||1,u=Math.max(0,Math.min(1,(d-s.cum[i-1])/seg));
+  const br=Math.atan2((b[1]-a[1])*Math.cos(a[0]*Math.PI/180),b[0]-a[0])*180/Math.PI;return {pt:[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u],i,br};}
+const pad=n=>String(n).padStart(2,'0');const fmt=m=>{m=Math.round(m);return pad(Math.floor(m/60)%24)+':'+pad(m%60)};
 
-const PARKING = [
-  {p:'raim', rows:[['위치','서울 도봉구 마들로13길 56 (창동역 도보 5분)'],['주차','서울시립 사진미술관과 지하주차장 공유. 요금은 현장 확인'],['대안','창동역 공영주차장 (도봉구 창동 1-9)'],['충전','창동역 공영주차장 급속충전기 · 충전 시 1시간 주차 면제']]},
-  {p:'ssc', rows:[['위치','서울 노원구 한글비석로 160'],['주차','5분당 150원 · 3시간 반 이용 시 약 6,300원'],['주의','주차 공간이 적어 대중교통 권장 안내가 있어요. 오전에 도착하는 게 유리'],['충전','현장 확인 필요']]},
-  {p:'wed', rows:[['위치','서울 영등포구 신길로 89 (신풍역 4번 출구)'],['주차','300대 · 1.5시간 무료 · 이후 10분당 500원'],['팁','예식 후 식사까지 하면 1.5시간을 넘길 수 있어요. 주차 등록 잊지 마세요'],['충전','현장 확인 필요']]},
-  {p:'gwh', rows:[['위치','세종문화회관 옆 세종로 공영주차장 (지하 3개층)'],['요금','도심 1급지 · 5분당 300원 (서울시설공단)'],['충전','전기차 충전기 있음 · 공영주차장 충전 시 1시간 주차 면제'],['주의','개막 당일 만차 가능 · 녹색교통지역']]}
-];
+/* ===================== 로봇 마스코트 SVG ===================== */
+const ROBO=`<g stroke="#1f1d3a" stroke-width="4" stroke-linejoin="round">
+<line x1="60" y1="22" x2="60" y2="6"/><circle cx="60" cy="6" r="6" fill="#ff5d8f"><animate attributeName="fill" values="#ff5d8f;#ffd23f;#ff5d8f" dur="1s" repeatCount="indefinite"/></circle>
+<rect x="18" y="22" width="84" height="62" rx="20" fill="#cfefff"/><rect x="30" y="36" width="60" height="32" rx="14" fill="#1f1d3a"/>
+<g fill="#7ef9ff" stroke="none"><ellipse cx="46" cy="52" rx="7" ry="8"><animate attributeName="ry" values="8;8;1;8;8" keyTimes="0;.85;.9;.95;1" dur="3.5s" repeatCount="indefinite"/></ellipse>
+<ellipse cx="74" cy="52" rx="7" ry="8"><animate attributeName="ry" values="8;8;1;8;8" keyTimes="0;.85;.9;.95;1" dur="3.5s" repeatCount="indefinite"/></ellipse></g>
+<path d="M48 74 Q60 82 72 74" fill="none" stroke="#1f1d3a"/><circle cx="24" cy="60" r="5" fill="#ffb3c7" stroke="none"/><circle cx="96" cy="60" r="5" fill="#ffb3c7" stroke="none"/>
+<rect x="32" y="88" width="56" height="40" rx="14" fill="#2ec4b6"/><circle cx="60" cy="106" r="8" fill="#ffd23f"/>
+<rect x="8" y="92" width="18" height="30" rx="9" fill="#8fdcff"><animateTransform attributeName="transform" type="rotate" values="0 17 94;-30 17 94;0 17 94" dur="1.2s" repeatCount="indefinite"/></rect>
+<rect x="94" y="92" width="18" height="30" rx="9" fill="#8fdcff"/></g>`;
+document.getElementById('roboSvg').innerHTML=ROBO;document.querySelectorAll('.roboMini').forEach(s=>s.innerHTML=ROBO);
 
-/* ===================== 유틸 ===================== */
-const pad=n=>String(n).padStart(2,'0');
-const fmt=m=>{m=Math.round(m);return pad(Math.floor(m/60)%24)+':'+pad(m%60)};
-function hav(a,b){const R=6371,t=Math.PI/180;const dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t;
-  const x=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
-LEGS.forEach(L=>{L.cum=[0];for(let i=1;i<L.path.length;i++)L.cum.push(L.cum[i-1]+hav(L.path[i-1],L.path[i]));L.len=L.cum[L.cum.length-1];});
-function along(L,f){const d=f*L.len;let i=1;while(i<L.cum.length-1&&L.cum[i]<d)i++;
-  const a=L.path[i-1],b=L.path[i],seg=(L.cum[i]-L.cum[i-1])||1,u=Math.min(1,Math.max(0,(d-L.cum[i-1])/seg));
-  return {pt:[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u],idx:i};}
-function naverLink(p){return 'https://map.naver.com/p/search/'+encodeURIComponent(p.name.split(' · ')[0]);}
-function naverNav(p){return 'nmap://navigation?dlat='+p.lat+'&dlng='+p.lng+'&dname='+encodeURIComponent(p.short)+'&appname='+encodeURIComponent(location.hostname||'family-trip');}
+/* ===================== 히어로 ===================== */
+(function(){const t='박원의 가족 여행',h=document.getElementById('title');[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?' ':c;
+  s.style.animationDelay=(i*0.08)+'s, '+(1+i*0.15)+'s';h.appendChild(s);});})();
+(function(){const el=document.getElementById('cd');const target=new Date('2026-12-12T07:00:00+09:00').getTime();
+  function tick(){let d=target-Date.now();if(d<=0){el.innerHTML='<div class="cd" style="min-width:auto"><b>🚗 여행 중!</b><small>즐거운 탐험 되세요</small></div>';return;}
+    const D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);
+    el.innerHTML=[['일',D],['시간',H],['분',M],['초',S]].map(x=>'<div class="cd"><b>'+pad(x[1])+'</b><small>'+x[0]+'</small></div>').join('')+'<div class="cd" style="min-width:auto"><b>⏰</b><small>출발까지</small></div>';}
+  tick();setInterval(tick,1000);})();
+(function(){const tips=['안녕! 나는 여행 가이드 로보야 🤖','오늘 스탬프 7개를 모아 보자! 🏅','광화문엔 세종대왕님이 계셔! 👑','토네이도 쇼 꼭 보자! 🌪️','로봇개는 계단도 올라가! 🐕'];let i=0;
+  setInterval(()=>{i=(i+1)%tips.length;const b=document.getElementById('heroBubble');b.style.animation='none';b.offsetHeight;b.style.animation='jelly .6s';b.textContent=tips[i];},3200);})();
+// 눈 내리기
+(function(){const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,fl=[];function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}rs();addEventListener('resize',rs);
+  for(let i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*700,r:1+Math.random()*3.2,s:.4+Math.random()*1.2,w:Math.random()*6});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  (function f(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';fl.forEach(p=>{p.y+=p.s;p.w+=.02;p.x+=Math.sin(p.w)*.6;if(p.y>H){p.y=-5;p.x=Math.random()*W;}x.beginPath();x.arc(p.x%W,p.y,p.r,0,7);x.fill();});requestAnimationFrame(f);})();})();
 
-/* ===================== 애니메이션 타임라인 =====================
-   하루를 '장면'으로 나눠요: 이동(leg)은 거리 비례, 체류(stay)는 짧게 */
-const SCENES=[];
-(function build(){
-  const order=[STAYS[0],LEGS[0],STAYS[1],LEGS[1],STAYS[2],LEGS[2],STAYS[3],LEGS[3],STAYS[4],LEGS[4],STAYS[5],LEGS[5],STAYS[6],LEGS[6],STAYS[7]];
-  let t=0;
-  order.forEach(o=>{
-    const isLeg=!!o.path;
-    const dur=isLeg?Math.min(7,Math.max(2.6,1.6+Math.sqrt(o.km)*0.5)):2.2;
-    SCENES.push({type:isLeg?'leg':'stay',o,start:t,dur});t+=dur;
-  });
-  SCENES.total=t;
-})();
+/* ===================== 꽃가루(컨페티) ===================== */
+const FX=(function(){const c=document.getElementById('fx'),x=c.getContext('2d');let parts=[],run=false;function rs(){c.width=innerWidth;c.height=innerHeight;}rs();addEventListener('resize',rs);
+  const cols=['#ff5d8f','#ffd23f','#2ec4b6','#3a86ff','#8a5cf6','#3ccf6e','#ff9f1c'];
+  function loop(){x.clearRect(0,0,c.width,c.height);parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.vy+=.25;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life--;
+    x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.fillStyle=p.c;if(p.e){x.font='22px serif';x.fillText(p.e,-10,8);}else x.fillRect(-5,-3,10,6);x.restore();});
+    if(parts.length)requestAnimationFrame(loop);else{run=false;x.clearRect(0,0,c.width,c.height);}}
+  return {burst(px,py,n,emoji){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<(n||70);i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;
+    parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:70+Math.random()*40,c:cols[i%cols.length],e:emoji&&i%4===0?emoji:null});}
+    if(!run){run=true;requestAnimationFrame(loop);}}};})();
 
 /* ===================== 지도 어댑터 ===================== */
-let M=null, engine='leaflet';
-const params=new URLSearchParams(location.search);
-const naverKey=params.get('naver')||NAVER_KEY_ID;
+let M=null,engine='leaflet';
+const naverKey=new URLSearchParams(location.search).get('naver')||NAVER_KEY_ID;
+const pinHTML=(p,k)=>'<div class="pin" id="pin_'+k+'"><div class="b" style="background:'+p.color+'"><span>'+p.emoji+'</span></div><div class="t">'+p.short+'</div></div>';
+const CAR_SVG='<svg class="body" id="carBody" viewBox="0 0 40 40"><g stroke="#1f1d3a" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="3" width="20" height="34" rx="8" fill="#ff5d8f"/><rect x="13" y="9" width="14" height="8" rx="3" fill="#bdefff"/><rect x="13" y="24" width="14" height="6" rx="3" fill="#bdefff"/><rect x="7" y="8" width="4" height="7" rx="2" fill="#1f1d3a"/><rect x="29" y="8" width="4" height="7" rx="2" fill="#1f1d3a"/><rect x="7" y="25" width="4" height="7" rx="2" fill="#1f1d3a"/><rect x="29" y="25" width="4" height="7" rx="2" fill="#1f1d3a"/></g><circle cx="15" cy="4" r="2" fill="#ffd23f"/><circle cx="25" cy="4" r="2" fill="#ffd23f"/></svg>';
+const carHTML='<div class="carm"><div class="ring"></div><div id="carSlot">'+CAR_SVG+'</div></div>';
 
-function pinHTML(p){return '<div style="position:relative"><div class="pin" style="background:'+p.color+'"><span>'+p.n+'</span></div><div class="pinlabel">'+p.short+'</div></div>';}
-const carHTML='<div class="car" id="carEl">🚙</div>';
-
-function makeLeaflet(){
-  const map=L.map('map',{zoomControl:true,attributionControl:true,preferCanvas:false});
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-  return {
-    map,
-    line(path,o){const base=L.polyline(path,{color:o.color,weight:o.w||5,opacity:o.op??1,dashArray:o.dash?'8 10':null,lineCap:'round'}).addTo(map);
-      return {set(p){base.setLatLngs(p)},el:base};},
-    marker(lat,lng,html,z,size){const ic=L.divIcon({html,className:'',iconSize:size||[34,34],iconAnchor:size?[size[0]/2,size[1]/2]:[6,34]});
-      const m=L.marker([lat,lng],{icon:ic,zIndexOffset:z||0}).addTo(map);return {set(a,b){m.setLatLng([a,b])}}},
-    fit(pts,pad){map.flyToBounds(L.latLngBounds(pts),{padding:[pad||40,pad||40],duration:1.0})},
-    fitNow(pts){map.fitBounds(L.latLngBounds(pts),{padding:[30,30]})},
-    pan(a,b){map.panTo([a,b],{animate:true,duration:0.4})}
-  };
-}
-function makeNaver(){
-  const map=new naver.maps.Map('map',{zoom:9,center:new naver.maps.LatLng(37.2,127.1),zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT}});
-  const LL=(a,b)=>new naver.maps.LatLng(a,b);
-  const bnds=pts=>{const b=new naver.maps.LatLngBounds(LL(pts[0][0],pts[0][1]),LL(pts[0][0],pts[0][1]));pts.forEach(p=>b.extend(LL(p[0],p[1])));return b;};
-  return {
-    map,
-    line(path,o){const pl=new naver.maps.Polyline({map,path:path.map(p=>LL(p[0],p[1])),strokeColor:o.color,strokeWeight:o.w||5,strokeOpacity:o.op??1,
-      strokeStyle:o.dash?'shortdash':'solid',strokeLineCap:'round',strokeLineJoin:'round'});
-      return {set(p){pl.setPath(p.map(q=>LL(q[0],q[1])))},el:pl};},
-    marker(lat,lng,html,z,size){const m=new naver.maps.Marker({map,position:LL(lat,lng),zIndex:z||1,
-      icon:{content:html,size:new naver.maps.Size(...(size||[34,34])),anchor:size?new naver.maps.Point(size[0]/2,size[1]/2):new naver.maps.Point(6,34)}});
-      return {set(a,b){m.setPosition(LL(a,b))}}},
-    fit(pts,pad){const m=pad||40;map.fitBounds(bnds(pts),{top:m,right:m,bottom:m,left:m})},
-    fitNow(pts){map.fitBounds(bnds(pts),{top:30,right:30,bottom:30,left:30})},
-    pan(a,b){map.panTo(LL(a,b),{duration:300})}
-  };
-}
+function makeLeaflet(){const map=L.map('map',{zoomControl:false});L.control.zoom({position:'topright'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  return {map,
+    line(path,o){const l=L.polyline(path,{color:o.color,weight:o.w||6,opacity:o.op??1,dashArray:o.dash||null,lineCap:'round'}).addTo(map);return {set(p){l.setLatLngs(p)}};},
+    marker(lat,lng,html,z,size,anchor){const m=L.marker([lat,lng],{icon:L.divIcon({html,className:'',iconSize:size,iconAnchor:anchor}),zIndexOffset:z||0}).addTo(map);return {set(a,b){m.setLatLng([a,b])}};},
+    center(a,b){map.setView([a,b],map.getZoom(),{animate:false})},
+    zoom(z,a,b){map.setView([a,b],z,{animate:false})},
+    fit(pts,p){map.fitBounds(L.latLngBounds(pts),{padding:[p||40,p||40]})}};}
+function makeNaver(){const LL=(a,b)=>new naver.maps.LatLng(a,b);
+  const map=new naver.maps.Map('map',{zoom:8,center:LL(37.1,127.1),zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT,style:naver.maps.ZoomControlStyle.SMALL}});
+  return {map,
+    line(path,o){const l=new naver.maps.Polyline({map,path:path.map(p=>LL(p[0],p[1])),strokeColor:o.color,strokeWeight:o.w||6,strokeOpacity:o.op??1,strokeStyle:o.dash?'shortdash':'solid',strokeLineCap:'round',strokeLineJoin:'round'});
+      return {set(p){l.setPath(p.map(q=>LL(q[0],q[1])))}};},
+    marker(lat,lng,html,z,size,anchor){const m=new naver.maps.Marker({map,position:LL(lat,lng),zIndex:z||1,icon:{content:html,size:new naver.maps.Size(size[0],size[1]),anchor:new naver.maps.Point(anchor[0],anchor[1])}});
+      return {set(a,b){m.setPosition(LL(a,b))}};},
+    center(a,b){map.setCenter(LL(a,b))},
+    zoom(z,a,b){map.morph?map.morph(LL(a,b),z,{duration:600}):(map.setZoom(z),map.setCenter(LL(a,b)))},
+    fit(pts,p){const b=new naver.maps.LatLngBounds(LL(pts[0][0],pts[0][1]),LL(pts[0][0],pts[0][1]));pts.forEach(q=>b.extend(LL(q[0],q[1])));const m=p||40;map.fitBounds(b,{top:m,right:m,bottom:m,left:m});}};}
 
 /* ===================== 그리기 ===================== */
-let ghosts=[],trails=[],car=null;
-function draw(){
-  const all=[];LEGS.forEach(L=>L.path.forEach(p=>all.push(p)));
-  LEGS.forEach(L=>{ghosts.push(M.line(L.path,{color:L.color,w:4,op:.22,dash:true}));});
-  LEGS.forEach(L=>{trails.push(M.line([L.path[0],L.path[0]],{color:L.color,w:6,op:.95,dash:!!L.dash}));});
-  Object.values(P).forEach(p=>M.marker(p.lat,p.lng,pinHTML(p),10));
-  car=M.marker(P.home.lat,P.home.lng,carHTML,1000,[40,40]);
-  M.fitNow(all);
-}
+let trails=[],car=null;
+const MOVES=SEQ.filter(s=>s.type==='move');
+function allPts(){const a=[];MOVES.forEach(s=>s.path.forEach(p=>a.push(p)));return a;}
+function draw(){trails=[];
+  MOVES.forEach(s=>M.line(s.path,{color:s.color,w:s.mode==='subway'?7:5,op:.25,dash:s.mode==='walk'?'2 10':'10 12'}));
+  MOVES.forEach(s=>{s.trail=M.line([s.path[0],s.path[0]],{color:s.color,w:s.mode==='subway'?8:7,op:.95,dash:s.mode==='walk'?'2 10':null});});
+  STATIONS.forEach(st=>M.marker(st[1],st[2],'<div class="stn"><b>'+st[0]+'</b></div>',5,[14,14],[7,7]));
+  Object.keys(P).forEach(k=>{if(k==='yst')return;const p=P[k];M.marker(p.lat,p.lng,pinHTML(p,k),10,[46,46],[8,48]);});
+  car=M.marker(P.home.lat,P.home.lng,carHTML,1000,[54,54],[27,27]);
+  M.fit(allPts(),30);}
 
-/* ===================== 재생 제어 ===================== */
-let T=0, playing=false, speed=1, last=0, curScene=-1;
+/* ===================== 재생 ===================== */
+let T=0,playing=false,speed=1,last=0,cur=-1,lastMode='',zoomUntil=0;
 const $=id=>document.getElementById(id);
-function sceneAt(t){for(let i=SCENES.length-1;i>=0;i--)if(t>=SCENES[i].start)return i;return 0;}
-function render(t){
-  t=Math.max(0,Math.min(SCENES.total,t));
-  const i=sceneAt(t), S=SCENES[i], f=Math.min(1,(t-S.start)/S.dur);
-  // trails
-  LEGS.forEach((L,k)=>{
-    const si=SCENES.findIndex(s=>s.o===L);
-    if(si<i) trails[k].set(L.path);
-    else if(si>i) trails[k].set([L.path[0],L.path[0]]);
-  });
-  let clockMin, carEl=document.getElementById('carEl');
-  if(S.type==='leg'){
-    const L=S.o, k=LEGS.indexOf(L), a=along(L,f);
-    trails[k].set(L.path.slice(0,a.idx).concat([a.pt]));
-    car.set(a.pt[0],a.pt[1]);
-    clockMin=L.dep+(L.arr-L.dep)*f;
-    if(carEl){carEl.classList.remove('stay');carEl.textContent='🚙';}
-    setNow('이동 중 · '+L.km+'km', P[L.from].short+' → '+P[L.to].short, L.road);
-  }else{
-    const st=S.o, p=P[st.at];
-    car.set(p.lat,p.lng);
-    clockMin=st.s+(st.e-st.s)*f;
-    if(carEl){carEl.classList.add('stay');carEl.textContent=st.at==='home'?'🏠':'📍';}
-    setNow(st.lbl+' · '+fmt(st.s)+'~'+fmt(st.e), st.ttl, st.txt);
-  }
-  if(i!==curScene){curScene=i;onScene(S);}
-  $('clock').textContent=fmt(clockMin);
-  $('prog').firstElementChild.style.width=(t/SCENES.total*100)+'%';
+const STAMP_KEYS=SEQ.filter(s=>s.stamp).map(s=>s.at+'_'+s.t0);
+function sceneAt(t){for(let i=SEQ.length-1;i>=0;i--)if(t>=SEQ[i].start)return i;return 0;}
+function setMode(mode){if(mode===lastMode)return;lastMode=mode;const slot=document.getElementById('carSlot');if(!slot)return;
+  slot.innerHTML=mode==='car'?CAR_SVG:'<div class="emo">'+(mode==='walk'?'🚶':mode==='subway'?'🚇':'📍')+'</div>';
+  $('hMode').textContent=mode==='car'?'🚗 운전 중':mode==='walk'?'🚶 걷는 중':mode==='subway'?'🚇 지하철':'📍 탐험 중';}
+function render(t){t=Math.max(0,Math.min(SEQ.total,t));const i=sceneAt(t),S=SEQ[i],f=S.dur?Math.min(1,(t-S.start)/S.dur):1;
+  MOVES.forEach(s=>{const si=SEQ.indexOf(s);if(si<i)s.trail.set(s.path);else if(si>i)s.trail.set([s.path[0],s.path[0]]);});
+  let clock,batt,odo;
+  if(S.type==='move'){const a=along(S,f);S.trail.set(S.path.slice(0,a.i).concat([a.pt]));car.set(a.pt[0],a.pt[1]);setMode(S.mode);
+    const body=document.getElementById('carBody');if(body)body.style.transform='rotate('+a.br+'deg)';
+    if($('follow').checked&&performance.now()>zoomUntil)M.center(a.pt[0],a.pt[1]);
+    clock=S.t0+(S.t1-S.t0)*f;batt=S.b0+(S.b1-S.b0)*f;odo=S.o0+(S.o1-S.o0)*f;$('hBatt').classList.remove('charging');}
+  else{const p=P[S.at];car.set(p.lat,p.lng);setMode('stay');clock=S.t0+(S.t1-S.t0)*f;batt=S.b0+(S.b1-S.b0)*f;odo=S.o0;
+    $('hBatt').classList.toggle('charging',!!S.batt&&f<1);}
+  if(i!==cur){cur=i;onScene(S,i);}
+  $('hClock').textContent=fmt(clock);$('battTxt').textContent=Math.round(batt)+'%';
+  const bf=$('battFill');bf.style.width=Math.max(4,batt*0.9)+'%';bf.style.background=batt<25?'#ef476f':batt<50?'#ff9f1c':'#3ccf6e';
+  $('hOdo').textContent='🛣️ '+Math.round(odo)+'km';
+  $('prog').firstElementChild.style.width=(t/SEQ.total*100)+'%';
+  // 스탬프 상태
+  document.querySelectorAll('.stamp').forEach(st=>{const k=st.dataset.k,idx=SEQ.findIndex(s=>s.stamp&&(s.at+'_'+s.t0)===k);const got=idx<=i&&idx>=0&&(idx<i||t>=SEQ[idx].start+0.3);
+    if(got&&!st.classList.contains('got')){st.classList.add('got');}else if(!got)st.classList.remove('got');});
 }
-function setNow(l,t,x){$('nowLbl').textContent=l;$('nowTtl').textContent=t;$('nowTxt').textContent=x;}
-function onScene(S){
-  document.querySelectorAll('.legbtn').forEach(b=>b.classList.toggle('on',S.type==='leg'&&b.dataset.id===S.o.id));
-  if(!$('followChk').checked)return;
-  if(S.type==='leg'){M.fit(S.o.path,S.o.km>50?30:70);}
-  $('clockSub').textContent='12월 12일 토요일 · '+(S.type==='leg'?'이동 중':S.o.lbl);
+function onScene(S,i){
+  document.querySelectorAll('.legbtn').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  $('guideSay').innerHTML=S.say+'<small>'+(S.type==='move'?S.road+(S.km?' · 약 '+S.km+'km':''):P[S.at].name)+'</small>';
+  const pop=$('popup');
+  if(S.type==='stay'){const p=P[S.at];
+    pop.innerHTML='<div class="top"><div class="em" style="background:'+p.color+'">'+p.emoji+'</div><div><div class="tm">'+S.pop.tm+'</div><h3>'+S.pop.h+'</h3></div></div><ul>'+S.pop.li.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+    pop.classList.add('show');
+    if($('follow').checked){zoomUntil=performance.now()+650;M.zoom(S.at==='home'&&i===0?9:15,p.lat,p.lng);}
+    if(playing&&S.stamp){const a=$('arrive');a.textContent=(S.at==='rest'?'충전! ⚡':S.at==='park'?'주차 완료! 🅿️':'도착! 🎉');a.classList.remove('go');void a.offsetWidth;a.classList.add('go');
+      const r=$('map').getBoundingClientRect();FX.burst(r.left+r.width/2,r.top+r.height*.4,80,p.emoji);
+      const pin=document.getElementById('pin_'+S.at);if(pin){pin.classList.remove('bounce');void pin.offsetWidth;pin.classList.add('bounce');}}
+  }else{pop.classList.remove('show');
+    if($('follow').checked){const z=S.mode==='car'?(S.km>50?10:S.km>15?12:14):(S.mode==='subway'?13:16);zoomUntil=performance.now()+650;M.zoom(z,S.path[0][0],S.path[0][1]);}}
 }
-function loop(ts){
-  if(!playing)return;
-  const dt=last?(ts-last)/1000:0;last=ts;
-  T+=dt*speed;
-  if(T>=SCENES.total){T=SCENES.total;render(T);pause();return;}
-  render(T);requestAnimationFrame(loop);
-}
-function play(){if(T>=SCENES.total){T=0;curScene=-1;}playing=true;last=0;$('playBtn').textContent='❚❚ 일시정지';requestAnimationFrame(loop);}
-function pause(){playing=false;$('playBtn').textContent='▶ 재생';}
-function seek(t){T=t;curScene=-1;render(T);}
+function loop(ts){if(!playing)return;const dt=last?(ts-last)/1000:0;last=ts;T+=dt*speed;if(T>=SEQ.total){T=SEQ.total;render(T);stop();
+  FX.burst(innerWidth/2,innerHeight/3,160,'🌟');return;}render(T);requestAnimationFrame(loop);}
+function play(){if(T>=SEQ.total){T=0;cur=-1;}playing=true;last=0;$('playBtn').textContent='⏸ 잠깐 멈춤';requestAnimationFrame(loop);}
+function stop(){playing=false;$('playBtn').textContent='▶ 출발!';}
+function seek(t){T=t;cur=-1;render(T);}
 
-/* ===================== UI 구성 ===================== */
-function buildLegList(){
-  const box=$('legList');
-  box.innerHTML='<div style="font-size:12px;font-weight:700;color:var(--mute);padding:6px 10px">구간 바로가기</div>';
-  LEGS.forEach(L=>{
-    const b=document.createElement('button');b.className='legbtn';b.dataset.id=L.id;
-    b.innerHTML='<span class="sw" style="background:'+L.color+'"></span><span><b>'+fmt(L.dep)+' '+P[L.from].short+' → '+P[L.to].short+'</b><small>약 '+L.km+'km · '+(L.arr-L.dep)+'분 · '+L.road+'</small></span>';
-    b.onclick=()=>{const s=SCENES.find(x=>x.o===L);seek(s.start);onScene(s);if(!playing)play();};
-    box.appendChild(b);
-  });
-}
-function buildTimeline(){
-  const box=$('timeline');
-  TIMELINE.forEach(it=>{
-    const p=P[it.p];
-    const d=document.createElement('div');d.className='tl-item';
-    if(it.move){
-      d.innerHTML='<div class="tl-time"></div><div class="tl-rail"><div class="tl-dot move"></div></div><div class="tl-move">🚗 <b>'+it.move+'</b>'+(it.warn?' <span class="tag warn">빠듯</span>':'')+'</div>';
-    }else{
-      const tags=(it.tags||[]).map(t=>'<span class="tag '+t[0]+'">'+t[1]+'</span>').join('');
-      d.innerHTML='<div class="tl-time">'+it.t+(it.t2?'<small>'+it.t2+'</small>':'')+'</div>'+
-        '<div class="tl-rail"><div class="tl-dot" style="background:'+p.color+'">'+(p.n.length<=2&&/\d/.test(p.n)?p.n:'')+'</div></div>'+
-        '<div class="card tl-body"><h3>'+it.h+'</h3>'+it.body.map(x=>'<p>'+x+'</p>').join('')+(tags?'<div style="margin-top:8px">'+tags+'</div>':'')+
-        (it.p!=='home'?'<div class="navbtns"><a class="nv" href="'+naverNav(p)+'">N 네이버 길안내(앱)</a><a href="'+naverLink(p)+'" target="_blank" rel="noopener">네이버 지도에서 보기</a></div>':'')+'</div>';
-    }
-    box.appendChild(d);
-  });
-}
-function buildParking(){
-  const box=$('parking');
-  PARKING.forEach(x=>{const p=P[x.p];
-    const d=document.createElement('div');d.className='card pcard';
-    d.innerHTML='<h3><i style="background:'+p.color+'"></i>'+p.name+'</h3>'+x.rows.map(r=>'<div class="row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('')+
-      '<div class="navbtns"><a class="nv" href="'+naverNav(p)+'">N 길안내</a><a href="'+naverLink(p)+'" target="_blank" rel="noopener">지도 보기</a></div>';
-    box.appendChild(d);});
-}
+/* ===================== UI ===================== */
+(function(){const box=$('legs');SEQ.forEach((s,i)=>{if(s.type!=='move'||s.mode==='walk')return;
+  const b=document.createElement('button');b.className='legbtn';b.dataset.i=i;
+  const ic=s.mode==='subway'?'🚇':'🚗';
+  b.innerHTML='<span class="m" style="background:'+s.color+'22">'+ic+'</span><span><b>'+fmt(s.t0)+' '+P[s.from].short+' → '+P[s.to].short+'</b>'+s.road+'</span>';
+  b.onclick=()=>{seek(s.start);onScene(s,SEQ.indexOf(s));if(!playing)play();};box.appendChild(b);});
+  const st=$('stamps');SEQ.forEach(s=>{if(!s.stamp)return;const p=P[s.at];const d=document.createElement('div');d.className='stamp';d.dataset.k=s.at+'_'+s.t0;
+    d.innerHTML=p.emoji+'<small>'+(s.at==='home'&&s.t0>1000?'귀가':p.short)+'</small>';st.appendChild(d);});})();
 
-/* ===================== 시작 ===================== */
-function start(){
-  ghosts=[];trails=[];curScene=-1;
-  M = engine==='naver'?makeNaver():makeLeaflet();
-  $('engineNote').innerHTML = engine==='naver'
-    ? '🟢 네이버 지도로 표시 중 · 경로선은 개략 경로예요.'
-    : '🗺 오픈스트리트맵으로 표시 중 · 네이버 지도 API 키를 넣으면 네이버 지도로 바뀌어요 (아래 "지도 설정 안내"). 경로선은 개략 경로예요.';
-  draw();render(0);
-}
-buildLegList();buildTimeline();buildParking();
-$('playBtn').onclick=()=>playing?pause():play();
-$('resetBtn').onclick=()=>{pause();seek(0);const all=[];LEGS.forEach(L=>L.path.forEach(p=>all.push(p)));M.fit(all,30);};
-$('speedSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;$('speedSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
-$('prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*SCENES.total);};
+$('playBtn').onclick=()=>playing?stop():play();
+$('resetBtn').onclick=()=>{stop();seek(0);M.fit(allPts(),30);};
+$('speed').querySelectorAll('button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;$('speed').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
+$('prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*SEQ.total);};
+$('startBtn').onclick=e=>{FX.burst(e.clientX,e.clientY,90,'🚗');document.getElementById('simSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>{if(!playing){seek(0);play();}},900);};
 
-// 테마 토글
-(function(){let saved=null;try{saved=localStorage.getItem('trip-theme')}catch(e){}
-  if(saved)document.documentElement.dataset.theme=saved;
-  $('themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-    const nx=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=nx;try{localStorage.setItem('trip-theme',nx)}catch(e){}};})();
+/* ===================== 장소 카드 ===================== */
+const PLACE_INFO=[
+ {k:'raim',bg:'linear-gradient(160deg,#9ff3e9,#2ec4b6)',h:'서울로봇인공지능과학관',sub:'로봇·AI 친구들이 사는 곳',
+  li:['2024년 8월 문을 연 <b>국내 최초 로봇·인공지능 과학관</b>','1층 로봇·AI 정원은 예약 없이 자유 관람','4발로 걷는 로봇개, 휴머노이드 로봇, 자율주행 체험','2~4층 체험은 예약제 (서울시 공공서비스예약)','서울 도봉구 마들로13길 56 · 창동역 걸어서 5분'],
+  fact:'<b>🤔 알고 있니?</b> 로봇개는 계단과 자갈길도 걷고, 장애물을 피해서 다닐 수 있어요!'},
+ {k:'ssc',bg:'linear-gradient(160deg,#c6f7b5,#3ccf6e)',h:'서울시립과학관',sub:'만지고 실험하는 과학 놀이터',
+  li:['2017년 5월 노원구 하계동에 문을 연 체험형 과학관','<b>다이나믹 토네이도</b> 쇼: 풍선이 회오리 속으로 쏙!','지진 체험, 현미경으로 생물 관찰','특별전 『겉은 바삭하게, 속은 과학으로』 (2026.11.27~2027.5.30)','관람료 어린이 1,000원 · 어른 2,000원 · 09:30~17:30'],
+  fact:'<b>🍪 과자 특별전!</b> 과자 연구소 → 제조공장 → 슈퍼마켓 순서로 돌면서 "왜 바삭할까?"를 알아봐요.'},
+ {k:'wed',bg:'linear-gradient(160deg,#ffd1e0,#ff5d8f)',h:'베뉴비안 웨딩홀',sub:'축하하러 가는 곳 💐',
+  li:['서울 영등포구 신길로 89 · 신풍역 4번 출구 1분','2024년 새로 꾸민 웨딩홀 (옛 백악관웨딩문화원)','2층 에메랄드홀 · 3층 사파이어홀','60분마다 예식 · 뷔페 식사','주차 300대 · 1시간 30분 무료'],
+  fact:'<b>👏 결혼식 예절</b> 예식 중에는 조용히! 신랑 신부가 입장할 때 큰 박수로 축하해 줘요.'},
+ {k:'park',bg:'linear-gradient(160deg,#e3d5ff,#8a5cf6)',h:'여의도한강공원 2주차장',sub:'차는 쉬고 우리는 지하철로!',
+  li:['마포대교 남단 · 170면 · 06:00~24:00','30분 2,000원, 이후 10분당 300원','여의나루역 2번 출구까지 걸어서 약 5분','5호선 타면 광화문역까지 6정거장 (환승 없음!)','충전기 위치는 운영사(02-747-5645)에 확인'],
+  fact:'<b>🚇 왜 지하철?</b> 광화문 개막식 날은 차가 엄청 막혀요. 지하철이 훨씬 빠르고 편해요!'},
+ {k:'gwh',bg:'linear-gradient(160deg,#ffe08a,#ef476f)',h:'광화문 서울윈터페스티벌',sub:'반짝반짝 빛의 축제 ✨',
+  li:['2026.12.11 ~ 2027.1.31 · 주제 "판타지아 서울"','12월 12일 18:00 통합 개막식: 빛 퍼레이드, 뮤지컬 갈라쇼, 시민합창단, 점등식','서울라이트 광화문: 건물에 비추는 미디어파사드 (~2027.1.10)','광화문 마켓 (~2027.1.10)','광장에는 세종대왕 동상과 이순신 장군 동상'],
+  fact:'<b>👑 광화문은?</b> 경복궁의 정문이에요. 광장의 세종대왕님은 한글을 만드신 임금님이에요!'}
+];
+(function(){const box=$('places');PLACE_INFO.forEach((x,i)=>{const p=P[x.k];const d=document.createElement('div');d.className='flip rv';d.style.transitionDelay=(i*0.08)+'s';
+  d.innerHTML='<div class="in"><div class="face front" style="background:'+x.bg+'"><div class="big">'+p.emoji+'</div><h3>'+x.h+'</h3><p>'+x.sub+'</p><span class="tap">👆 눌러서 뒤집기</span></div>'+
+  '<div class="face back"><h3>'+p.emoji+' '+x.h+'</h3><ul>'+x.li.map(l=>'<li>'+l+'</li>').join('')+'</ul><div class="fact">'+x.fact+'</div>'+
+  '<div class="navb"><a class="nv" href="'+naverNav(p)+'" onclick="event.stopPropagation()">N 길안내</a><a href="'+naverLink(p)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">지도 보기</a></div></div></div>';
+  d.onclick=e=>{d.classList.toggle('on');if(d.classList.contains('on'))FX.burst(e.clientX,e.clientY,30,p.emoji);};box.appendChild(d);});})();
 
+/* ===================== 스테이지 타임라인 ===================== */
+const STAGES=[
+ {c:'#3a86ff',lv:'START',h:'세종 출발',t:'07:00',p:'완충하고 출발! 경부고속도로 → 안성 방향',tags:[['e','⚡ 100% 완충']],at:'home'},
+ {mv:'🚗',tx:'약 85km · 1시간 5분'},
+ {c:'#ffd23f',lv:'STAGE 1',h:'안성휴게소 충전',t:'08:05~08:25',p:'급속·초급속 충전 20분 + 화장실·간식',tags:[['e','⚡ 꼭 충전!'],['i','급속은 1시간 안에 이동']],at:'rest'},
+ {mv:'🚗',tx:'약 80km · 1시간 · 서울세종고속도로(구리방향) → 동부간선'},
+ {c:'#2ec4b6',lv:'STAGE 2',h:'로봇인공지능과학관',t:'09:25~11:15',p:'09:30 개관 → 1층 자유관람 → 10:20 명찰 → 체험① 10:30~11:10',tags:[['s','예약 완료'],['i','지하주차장']],at:'raim'},
+ {mv:'🚗',tx:'약 5km · 15분'},
+ {c:'#3ccf6e',lv:'STAGE 3',h:'서울시립과학관',t:'11:30~14:55',p:'토네이도 쇼 · 지진 체험 · 과자 특별전 · 점심은 밖에서',tags:[['i','주차 5분당 150원'],['w','주차 공간 적음']],at:'ssc'},
+ {mv:'🚗',tx:'약 5km · 15분'},
+ {c:'#2ec4b6',lv:'STAGE 4',h:'로봇과학관 다시!',t:'15:10~16:12',p:'15:20 명찰 → 체험② 15:30~16:10 → 바로 출발',tags:[['s','예약 완료']],at:'raim'},
+ {mv:'🚗',tx:'약 28km · 45~55분 · 동부간선 → 강변북로 → 여의도',warn:true},
+ {c:'#ff5d8f',lv:'STAGE 5',h:'베뉴비안 결혼식',t:'17:00~18:20',p:'예식 60분 + 뷔페 식사',tags:[['w','도착 빠듯!'],['i','주차 1.5시간 무료']],at:'wed'},
+ {mv:'🚗',tx:'약 4km · 15분'},
+ {c:'#8a5cf6',lv:'STAGE 6',h:'한강 주차장에 주차',t:'18:35',p:'여의도한강공원 2주차장 → 걸어서 여의나루역 2번 출구 (5분)',tags:[['e','⚡ 충전기 있으면 충전'],['i','30분 2,000원']],at:'park'},
+ {mv:'🚇',tx:'5호선 여의나루 → 광화문 · 6정거장 · 약 15분'},
+ {c:'#ef476f',lv:'STAGE 7',h:'광화문 윈터페스티벌',t:'19:05~20:45',p:'개막식 후반부 · 서울라이트 광화문 · 광화문 마켓 · 세종대왕 동상',tags:[['w','붐벼요 · 손 꼭 잡기'],['i','광화문역']],at:'gwh'},
+ {mv:'🚇',tx:'5호선 광화문 → 여의나루 → 걸어서 주차장 (21:10 출차)'},
+ {mv:'🚗',tx:'약 155km · 2시간 · 경부고속도로(부산방향)'},
+ {c:'#3a86ff',lv:'GOAL',h:'세종 도착!',t:'23:15쯤',p:'오늘 탐험 끝! 푹 자기 😴',tags:[],at:'home'}
+];
+(function(){const w=$('stageWrap');STAGES.forEach((s,i)=>{const d=document.createElement('div');
+  if(s.mv){d.className='move rv';d.innerHTML='<span class="mi">'+s.mv+'</span>'+s.tx+(s.warn?' <span class="tag w">빠듯</span>':'');}
+  else{const p=P[s.at];d.className='card stage rv';d.style.setProperty('--c',s.c);
+    d.innerHTML='<span class="lv">'+s.lv+'</span><h3>'+p.emoji+' '+s.h+'</h3><span class="t">'+s.t+'</span><p>'+s.p+'</p><div class="tags">'+s.tags.map(t=>'<span class="tag '+t[0]+'">'+t[1]+'</span>').join('')+'</div>'+
+      (s.at!=='home'?'<div class="navb"><a class="nv" href="'+naverNav(p)+'">N 네이버 길안내</a><a href="'+naverLink(p)+'" target="_blank" rel="noopener">지도에서 보기</a></div>':'');}
+  w.appendChild(d);});
+  const car=$('stageCar');function upd(){const r=w.getBoundingClientRect(),vh=innerHeight;const prog=Math.max(0,Math.min(1,(vh*0.5-r.top)/r.height));car.style.top=(prog*(r.height-46))+'px';
+    const pr=Math.max(0,Math.min(1,(vh*0.5-r.top)/r.height));car.textContent=pr>=.98?'🏁':(pr>.73&&pr<.86?'🚇':'🚙');}
+  addEventListener('scroll',upd,{passive:true});upd();})();
+
+/* ===================== 충전 스테이션 ===================== */
+const CHARGE=[
+ {e:'⚡',bg:'#ffd23f',h:'안성휴게소 (서울방향)',rows:[['언제','08:05~08:25 · 20분'],['충전','급속·초급속 충전기'],['규칙','급속은 충전 시작 1시간 안에 이동'],['중요','⭐ 꼭 충전하기!']],to:95},
+ {e:'🅿️',bg:'#8a5cf6',h:'여의도한강공원 2주차장',rows:[['언제','18:35~21:10 주차'],['요금','30분 2,000원 + 10분당 300원'],['충전','충전기 유무·위치 사전 확인 (02-747-5645)'],['규칙','완속은 충전 시작 14시간 안에 이동']],to:84},
+ {e:'🤖',bg:'#2ec4b6',h:'로봇인공지능과학관 주차',rows:[['언제','09:25~16:12'],['주차','서울시립 사진미술관과 지하주차장 공유'],['요금','현장 확인'],['대안','창동역 공영주차장(급속충전기 설치 목록 2021)']],to:72},
+ {e:'💒',bg:'#ff5d8f',h:'베뉴비안 웨딩홀 주차',rows:[['언제','17:00~18:20'],['주차','300대 · 1.5시간 무료'],['이후','10분당 500원'],['팁','주차 등록 잊지 않기!']],to:64}
+];
+(function(){const box=$('charge');CHARGE.forEach((c,i)=>{const d=document.createElement('div');d.className='card cs rv';d.style.transitionDelay=(i*0.08)+'s';
+  d.innerHTML='<div class="hd"><div class="bolt" style="background:'+c.bg+'">'+c.e+'</div><h3>'+c.h+'</h3></div><div class="bigbatt"><i data-to="'+c.to+'"></i><span>도착 후 예상 '+c.to+'%</span></div>'+
+    c.rows.map(r=>'<div class="row"><span class="k">'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');box.appendChild(d);});
+  // 배터리 그래프
+  const pts=[['출발',100],['안성 도착',79],['안성 충전 후',95],['로봇과학관',75],['결혼식장',65],['한강 주차',64],['충전 후*',84],['세종 도착',45]];
+  const bl=$('bline'),lb=$('blbl');pts.forEach(p=>{const b=document.createElement('div');b.className='bbar'+(p[1]<50?' low':'');b.dataset.h=p[1];b.innerHTML='<b>'+p[1]+'%</b>';bl.appendChild(b);
+    const s=document.createElement('span');s.textContent=p[0];lb.appendChild(s);});
+  const n=document.createElement('div');n.style.cssText='font-size:13px;color:var(--ink2);margin-top:8px';n.textContent='* 한강 주차장에서 완속 충전을 못 하면 세종 도착 약 25%예요. 그래도 안전하게 도착할 수 있어요. 안성 충전을 건너뛰면 약 10%까지 떨어질 수 있어요.';bl.parentNode.appendChild(n);})();
+
+/* ===================== 퀴즈 ===================== */
+const QUIZ=[
+ {q:'👑 광화문은 어느 궁궐의 정문일까요?',o:['창덕궁','경복궁','덕수궁'],a:1,w:'정답! 광화문은 경복궁의 정문이에요.'},
+ {q:'✏️ 광화문광장에 동상이 있는, 한글을 만든 임금님은?',o:['세종대왕','태조 이성계','정조'],a:0,w:'정답! 세종대왕님이 한글(훈민정음)을 만드셨어요.'},
+ {q:'🐕 로봇과학관에서 계단도 오르내리는 4발 로봇은?',o:['로봇 물고기','로봇개','로봇 새'],a:1,w:'정답! 로봇개는 4개의 다리로 계단과 자갈길도 걸어요.'},
+ {q:'🌪️ 토네이도는 무엇일까요?',o:['빙글빙글 도는 회오리바람','땅이 흔들리는 것','하늘에서 내리는 얼음'],a:0,w:'정답! 공기가 빠르게 빙글빙글 돌면서 생기는 바람이에요.'},
+ {q:'🚇 여의나루역에서 광화문역까지 타는 지하철은?',o:['2호선','5호선','9호선'],a:1,w:'정답! 5호선 하나로 갈아타지 않고 갈 수 있어요.'},
+ {q:'⚡ 전기차 급속충전 구역에서는 충전 시작 후 몇 시간 안에 차를 옮겨야 할까요?',o:['1시간','5시간','하루'],a:0,w:'정답! 다른 차도 충전할 수 있게 1시간 안에 옮겨요.'}
+];
+(function(){const box=$('quiz');let score=0;QUIZ.forEach((q,i)=>{const d=document.createElement('div');d.className='card q rv';d.style.transitionDelay=(i*0.06)+'s';
+  d.innerHTML='<h3>Q'+(i+1)+'. '+q.q+'</h3><div class="opts">'+q.o.map((o,j)=>'<button data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="why"></div>';
+  let done=false;d.querySelectorAll('button').forEach(b=>b.onclick=e=>{if(done)return;const j=+b.dataset.j;
+    if(j===q.a){done=true;b.classList.add('ok');d.querySelector('.why').textContent='⭕ '+q.w;score++;FX.burst(e.clientX,e.clientY,50,'⭐');
+      if(score===QUIZ.length)setTimeout(()=>FX.burst(innerWidth/2,innerHeight/3,180,'🏆'),300);}
+    else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');d.querySelector('.why').textContent='❌ 다시 골라 봐!';}});box.appendChild(d);});})();
+
+/* ===================== 체크리스트 ===================== */
+const CHK=['💌 축의금 봉투','🧤 장갑·목도리·모자','🔥 핫팩','💳 교통카드 (지하철)','⚡ 충전카드·충전 앱','📱 로봇과학관 예약 문자','🔋 휴대폰 보조배터리','💧 물·간식 (과학관 안에선 먹지 않기)','🎒 작은 가방'];
+(function(){const box=$('checks');let st={};try{st=JSON.parse(localStorage.getItem('trip-check')||'{}')}catch(e){}
+  function check(){const all=CHK.every((_,i)=>st[i]);$('allset').textContent=all?'🎉 준비 완료! 멋진 탐험 떠나자!':'';return all;}
+  CHK.forEach((c,i)=>{const d=document.createElement('div');d.className='ck'+(st[i]?' on':'');d.innerHTML='<span class="bx"></span><span class="tx">'+c+'</span>';
+    d.onclick=e=>{st[i]=!st[i];d.classList.toggle('on',st[i]);try{localStorage.setItem('trip-check',JSON.stringify(st))}catch(err){}
+      if(st[i])FX.burst(e.clientX,e.clientY,20);if(check()&&st[i])FX.burst(innerWidth/2,innerHeight/2,200,'🎒');};box.appendChild(d);});check();})();
+
+/* ===================== 스크롤 등장 & 카운터 ===================== */
+(function(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+    el.querySelectorAll&&el.querySelectorAll('.cnt').forEach(c=>{const to=+c.dataset.to;let s=null;(function f(ts){if(!s)s=ts;const k=Math.min(1,(ts-s)/1400);c.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(performance.now());});
+    el.querySelectorAll&&el.querySelectorAll('.bigbatt i').forEach(b=>setTimeout(()=>b.style.width=b.dataset.to+'%',200));
+    io.unobserve(el);}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.bbar').forEach((b,i)=>setTimeout(()=>b.style.height=(+b.dataset.h*1.5)+'px',i*120));bio.disconnect();}}),{threshold:.3});
+  bio.observe($('bline'));})();
+
+/* ===================== 지도 시작 ===================== */
+function start(){M=engine==='naver'?makeNaver():makeLeaflet();
+  $('engineNote').textContent=engine==='naver'?'🟢 네이버 지도로 보여주고 있어요 · 경로선은 실제 도로를 단순화한 그림이에요':'🗺 오픈스트리트맵으로 보여주고 있어요 (네이버 지도를 불러오지 못했어요) · 경로선은 단순화한 그림이에요';
+  draw();cur=-1;lastMode='';render(0);}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+async function startLeaflet(){if(!window.L){const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(l);
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js');}engine='leaflet';$('map').innerHTML='';start();}
 (async function(){
-  if(naverKey){
-    try{
-      window.navermap_authFailure=function(){console.warn('네이버 지도 인증 실패 → OSM으로 전환');if(engine==='naver'){document.getElementById('map').innerHTML='';engine='leaflet';loadLeafletAndStart();}};
-      await loadScript('https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(naverKey));
-      if(window.naver&&naver.maps){engine='naver';start();return;}
-    }catch(e){console.warn('네이버 지도 로드 실패',e);}
-  }
-  loadLeafletAndStart();
-})();
-async function loadLeafletAndStart(){
-  if(!window.L) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js');
-  engine='leaflet';start();
-}
+  if(naverKey){try{window.navermap_authFailure=function(){console.warn('네이버 지도 인증 실패 → 오픈스트리트맵으로 전환');if(engine==='naver'){engine='x';startLeaflet();}};
+    await loadScript('https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(naverKey));
+    if(window.naver&&naver.maps){engine='naver';start();return;}}catch(e){console.warn('네이버 지도 로드 실패',e);}}
+  startLeaflet();})();
 </script>
 </body>
 </html>
