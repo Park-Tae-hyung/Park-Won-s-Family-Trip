@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>박원의 가족 여행</title>
+<meta name="description" content="2026년 12월 12일(토) 세종 → 서울 가족 나들이: 서울로봇인공지능과학관, 서울시립과학관, 결혼식, 광화문 서울윈터페스티벌">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --bg:#f6f3ee; --paper:#fffdf9; --ink:#1d2330; --ink2:#4b5263; --mute:#8a8f9c;
+  --line:#e4ded3; --navy:#16324f; --teal:#1f8a83; --coral:#e8604c; --gold:#e3a33b;
+  --green:#2f9e5b; --purple:#7a5cc7; --sky:#3b82c4;
+  --shadow:0 1px 2px rgba(22,50,79,.06),0 8px 24px rgba(22,50,79,.08);
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151c; --paper:#181e28; --ink:#eef1f6; --ink2:#b9c0cc; --mute:#7f8796;
+    --line:#2a3240; --navy:#9cc3ea; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151c; --paper:#181e28; --ink:#eef1f6; --ink2:#b9c0cc; --mute:#7f8796;
+  --line:#2a3240; --navy:#9cc3ea; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#16324f 0%,#1f5a7a 55%,#1f8a83 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 85% 20%,rgba(255,255,255,.16) 0 2px,transparent 3px) 0 0/38px 38px,
+  radial-gradient(circle at 20% 80%,rgba(255,255,255,.10) 0 1.5px,transparent 2.5px) 0 0/27px 27px;opacity:.6;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:34px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;
+  background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.12;margin:14px 0 8px;font-weight:800;letter-spacing:-.02em}
+.hero p.sub{margin:0;font-size:clamp(15px,2.2vw,18px);opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 11px;border-radius:999px}
+.route-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px;font-size:14px;font-weight:600}
+.route-strip span.dot{opacity:.6}
+
+/* LAYOUT */
+section{margin:28px 0}
+h2{font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
+h2 small{font-size:13px;font-weight:500;color:var(--mute);margin-left:6px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* MAP */
+.mapgrid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+@media (max-width:900px){.mapgrid{grid-template-columns:1fr}}
+#map{height:560px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#dfe7ee;position:relative}
+@media (max-width:600px){#map{height:420px}}
+.mapbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;font-size:14px;
+  padding:9px 14px;border-radius:12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0f1720}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0f1720}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--paper);color:var(--ink2);font:inherit;font-size:13px;font-weight:600;padding:9px 11px;cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff}
+.progress{flex:1;min-width:140px;height:8px;background:var(--line);border-radius:99px;position:relative;cursor:pointer}
+.progress i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--teal),var(--coral));border-radius:99px;width:0}
+.engine{font-size:12px;color:var(--mute);margin-top:8px}
+
+.side{display:flex;flex-direction:column;gap:12px}
+.clock{padding:16px 18px}
+.clock .t{font-size:44px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.clock .d{font-size:13px;color:var(--mute);margin-top:4px}
+.now{padding:16px 18px}
+.now .lbl{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.04em}
+.now .ttl{font-size:18px;font-weight:700;margin:4px 0 6px}
+.now .txt{font-size:14px;color:var(--ink2)}
+.legs{padding:8px}
+.legbtn{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);
+  font:inherit;padding:9px 10px;border-radius:10px;cursor:pointer}
+.legbtn:hover,.legbtn.on{background:color-mix(in srgb,var(--teal) 12%,transparent)}
+.legbtn .sw{width:12px;height:12px;border-radius:50%;margin-top:5px;flex:none}
+.legbtn b{font-size:14px;display:block}
+.legbtn small{font-size:12px;color:var(--mute)}
+
+/* map markers */
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;
+  box-shadow:0 3px 8px rgba(0,0,0,.28);border:2px solid #fff}
+.pin span{transform:rotate(45deg);color:#fff;font-weight:800;font-size:14px;font-family:inherit}
+.pinlabel{position:absolute;left:38px;top:4px;white-space:nowrap;background:rgba(255,255,255,.95);color:#1d2330;font-size:12px;font-weight:700;
+  padding:3px 8px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.car{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;
+  box-shadow:0 0 0 4px rgba(232,96,76,.35),0 4px 12px rgba(0,0,0,.3);transition:box-shadow .3s}
+.car.stay{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,138,131,.6),0 4px 12px rgba(0,0,0,.3)}100%{box-shadow:0 0 0 18px rgba(31,138,131,0),0 4px 12px rgba(0,0,0,.3)}}
+.leaflet-container{font-family:inherit}
+
+/* TIMELINE */
+.tl{position:relative;padding:8px 0 8px 0}
+.tl-item{display:grid;grid-template-columns:96px 28px 1fr;gap:0 12px;padding:10px 0}
+@media (max-width:560px){.tl-item{grid-template-columns:72px 22px 1fr}}
+.tl-time{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;padding-top:2px;font-size:15px}
+.tl-time small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.tl-rail{position:relative;display:flex;justify-content:center}
+.tl-rail::before{content:"";position:absolute;top:0;bottom:-20px;width:2px;background:var(--line)}
+.tl-item:last-child .tl-rail::before{display:none}
+.tl-dot{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;border:3px solid var(--paper)}
+.tl-dot.move{width:14px;height:14px;margin-top:4px;background:var(--mute)!important}
+.tl-body{padding:14px 16px}
+.tl-body h3{margin:0 0 4px;font-size:17px}
+.tl-body p{margin:4px 0;color:var(--ink2);font-size:14px}
+.tl-move{font-size:14px;color:var(--ink2);padding:2px 0 4px}
+.tl-move b{color:var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:4px}
+.tag.warn{background:#fde8e4;color:#b3392a}
+.tag.ok{background:#e1f3ea;color:#22764a}
+.tag.info{background:#e3eefa;color:#245d97}
+.tag.ev{background:#efe9fb;color:#5a3fa8}
+:root[data-theme="dark"] .tag.warn{background:#4a2420;color:#ffb3a8}
+:root[data-theme="dark"] .tag.ok{background:#1d3a2b;color:#9fe0bb}
+:root[data-theme="dark"] .tag.info{background:#1d2e44;color:#a8cdf3}
+:root[data-theme="dark"] .tag.ev{background:#2e2544;color:#cbb8f5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.warn{background:#4a2420;color:#ffb3a8}
+:root:not([data-theme="light"]) .tag.ok{background:#1d3a2b;color:#9fe0bb}
+:root:not([data-theme="light"]) .tag.info{background:#1d2e44;color:#a8cdf3}
+:root:not([data-theme="light"]) .tag.ev{background:#2e2544;color:#cbb8f5}}
+.navbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.navbtns a{font-size:12px;font-weight:700;text-decoration:none;padding:5px 10px;border-radius:8px;border:1px solid var(--line);color:var(--ink)}
+.navbtns a.nv{background:#03c75a;border-color:#03c75a;color:#fff}
+
+/* PARKING */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pcard{padding:16px}
+.pcard h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:center}
+.pcard h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.row{display:flex;gap:8px;font-size:14px;padding:4px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.row .k{flex:none;width:62px;color:var(--mute);font-weight:600}
+.row .v{color:var(--ink2)}
+
+/* EV */
+.evbox{padding:18px}
+.evflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.evstep{border:1px solid var(--line);border-radius:12px;padding:12px}
+.evstep b{display:block;font-size:14px}
+.evstep span{font-size:13px;color:var(--ink2)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px;display:flex}
+.bar i{display:block;height:100%}
+
+.checks{padding:18px;columns:2 300px;column-gap:28px}
+.checks li{break-inside:avoid;margin:0 0 10px;font-size:14px;color:var(--ink2)}
+.checks li b{color:var(--ink)}
+.note{font-size:13px;color:var(--mute)}
+.src{padding:16px 18px;font-size:13px}
+.src a{display:inline-block;margin:2px 10px 2px 0}
+footer{padding:28px 0 46px;color:var(--mute);font-size:13px;text-align:center}
+.theme-toggle{position:absolute;right:16px;top:16px;z-index:2;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;
+  border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <button class="theme-toggle" id="themeBtn" aria-label="밝기 모드 전환">🌓</button>
+  <div class="wrap">
+    <span class="eyebrow">🚗 2026. 12. 12 (토) · 당일치기</span>
+    <h1>박원의 가족 여행</h1>
+    <p class="sub">세종에서 출발해 로봇·과학관을 돌고, 결혼식 축하 후 광화문 겨울 축제까지</p>
+    <div class="chips">
+      <span class="chip">☀️ 맑음 · 최저 -2° / 최고 6°</span>
+      <span class="chip">🛣 총 약 380km</span>
+      <span class="chip">⏱ 07:00 출발 → 22:30 귀가(예상)</span>
+      <span class="chip">⚡ 전기차 충전 계획 포함</span>
+    </div>
+    <div class="route-strip">
+      <span>세종</span><span class="dot">→</span><span>로봇인공지능과학관</span><span class="dot">→</span><span>서울시립과학관</span><span class="dot">→</span><span>로봇인공지능과학관</span><span class="dot">→</span><span>베뉴비안 웨딩홀</span><span class="dot">→</span><span>광화문</span><span class="dot">→</span><span>세종</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>이동 동선 애니메이션 <small>재생을 누르면 하루 일정이 시간 순서대로 움직여요</small></h2>
+  <div class="mapgrid">
+    <div>
+      <div id="map" role="application" aria-label="이동 동선 지도"></div>
+      <div class="mapbar">
+        <button class="btn primary" id="playBtn">▶ 재생</button>
+        <button class="btn" id="resetBtn" title="처음으로">⟲</button>
+        <div class="seg" id="speedSeg" aria-label="재생 속도">
+          <button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button><button data-s="4">4×</button>
+        </div>
+        <div class="progress" id="prog" aria-label="진행 막대"><i></i></div>
+        <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="followChk" checked> 카메라 따라가기</label>
+      </div>
+      <div class="engine" id="engineNote"></div>
+    </div>
+    <div class="side">
+      <div class="card clock"><div class="t" id="clock">07:00</div><div class="d" id="clockSub">12월 12일 토요일 · 출발 준비</div></div>
+      <div class="card now"><div class="lbl" id="nowLbl">지금</div><div class="ttl" id="nowTtl">세종 출발</div><div class="txt" id="nowTxt">완충 상태로 출발하는 걸 권장해요.</div></div>
+      <div class="card legs" id="legList"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>시간표 <small>이동 시간은 토요일 기준 예상치예요. 출발 전 네이버 지도로 실시간 확인하세요</small></h2>
+  <div class="tl" id="timeline"></div>
+</section>
+
+<section>
+  <h2>주차 안내</h2>
+  <div class="pgrid" id="parking"></div>
+</section>
+
+<section>
+  <h2>전기차 충전 계획 <small>하루 총 주행 약 380km</small></h2>
+  <div class="card evbox">
+    <div style="font-size:14px;color:var(--ink2)">
+      겨울철에는 주행 가능 거리가 평소보다 20~30% 줄 수 있어요. 대부분의 전기차는 한 번 완충으로 하루를 버티기 어려우니, <b>대기 시간이 긴 곳에서 나눠 충전</b>하는 계획이에요.
+    </div>
+    <div class="bar" aria-hidden="true">
+      <i style="width:43%;background:var(--navy)"></i><i style="width:3%;background:var(--teal)"></i><i style="width:7%;background:var(--coral)"></i><i style="width:3%;background:var(--gold)"></i><i style="width:44%;background:var(--purple)"></i>
+    </div>
+    <div class="note" style="margin-top:6px">세종→창동 약 165km · 과학관 왕복 약 10km · 창동→신길 약 28km · 신길→광화문 약 9km · 광화문→세종 약 165km</div>
+    <div class="evflow">
+      <div class="evstep"><span class="tag ev">① 출발 전</span><b>집에서 100% 완충</b><span>저속 완충 후 출발하면 오전 일정은 충분해요.</span></div>
+      <div class="evstep"><span class="tag ev">② 08:05 (선택)</span><b>안성휴게소 서울방향</b><span>경부고속도로 휴게소 급속·초급속 충전기. 잔량 50% 미만이면 15분 충전.</span></div>
+      <div class="evstep"><span class="tag ev">③ 낮 (대안)</span><b>창동역 공영주차장 급속</b><span>로봇과학관 바로 옆. 공영주차장 충전 시 1시간 주차요금 면제. 급속구역은 장시간 주차 금지라 충전 후 이동하세요.</span></div>
+      <div class="evstep"><span class="tag ev">④ 19:00</span><b>세종로 공영주차장</b><span>광화문 축제 보는 동안 충전. 충전기 위치는 안내가 적어 관리사무소(엘리베이터 옆)에 문의하세요.</span></div>
+      <div class="evstep"><span class="tag ev">⑤ 귀가 길</span><b>안성휴게소 부산방향</b><span>잔량이 부족하면 귀가 전 15~20분 보충.</span></div>
+    </div>
+    <p class="note" style="margin:12px 0 0">충전기 고장·대기 상황은 실시간으로 바뀌어요. 출발 전 <a href="https://ev.or.kr" target="_blank" rel="noopener">무공해차 통합누리집</a>이나 충전 앱으로 확인하세요.</p>
+  </div>
+</section>
+
+<section>
+  <h2>꼭 챙길 것</h2>
+  <ul class="card checks" id="checks">
+    <li><b>로봇과학관 명찰</b> — 예약 체험은 매번 1층 안내데스크에서 예약 확인 후 명찰을 받아야 입장돼요. 10:20, 15:20쯤 도착하세요. 예약 후 불참하면 6개월간 예약이 제한돼요.</li>
+    <li><b>17:00 결혼식이 가장 빠듯해요</b> — 16:10 체험이 끝나면 바로 출발하세요. 축의금 봉투는 아침에 미리 준비해 두면 좋아요.</li>
+    <li><b>서울시립과학관은 음식 반입 금지</b> — 점심은 과학관 밖 주변 식당에서 드세요. 일부 체험은 1층 G전시실 발권기에서 티켓을 뽑아요.</li>
+    <li><b>광화문 개막식은 18:00 시작</b> — 결혼식 뒤 도착하면 후반부부터 보게 돼요. 개막 당일이라 주변 도로 통제·혼잡이 예상돼요.</li>
+    <li><b>방한 준비</b> — 저녁 광화문은 영하권이에요. 아이 장갑·목도리·핫팩을 챙기세요.</li>
+    <li><b>서울광장 스케이트장은 12월 18일 개장</b> — 이번 토요일엔 이용할 수 없어요.</li>
+    <li><b>세종~안성 고속도로는 아직 미개통</b> — 내비게이션이 옛 정보로 안내하지 않는지 확인하세요.</li>
+    <li><b>월요일 휴관 시설</b> — 토요일이라 두 과학관 모두 정상 운영(09:30~17:30)이에요.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>지도 설정 안내</h2>
+  <div class="card src">
+    <p style="margin:0 0 8px">이 페이지는 <b>네이버 지도 API 키</b>가 있으면 네이버 지도로, 없으면 오픈스트리트맵으로 같은 애니메이션을 보여줘요. 각 장소의 <b>네이버 지도 길찾기</b> 버튼은 키 없이도 바로 작동해요.</p>
+    <p style="margin:0" class="note">네이버 지도로 바꾸려면: 네이버 클라우드 플랫폼 콘솔 → Maps → Application 등록 → Web 서비스 URL에 이 페이지 주소(예: https://아이디.github.io) 추가 → 받은 Client ID를 index.html 맨 아래 <code>NAVER_KEY_ID</code>에 넣거나, 주소 뒤에 <code>?naver=Client ID</code>를 붙이면 돼요. 경로선은 실제 도로를 단순화한 개략 경로예요.</p>
+  </div>
+</section>
+
+<section>
+  <h2>참고 자료</h2>
+  <div class="card src">
+    <a href="https://mediahub.seoul.go.kr/archives/2015427" target="_blank" rel="noopener">서울로봇인공지능과학관 예약·주차</a>
+    <a href="https://science.seoul.go.kr/guide/en/user" target="_blank" rel="noopener">서울시립과학관 이용 안내</a>
+    <a href="https://www.iwedding.co.kr/enterprise/info/1143599004" target="_blank" rel="noopener">베뉴비안 웨딩홀 정보</a>
+    <a href="https://news.seoul.go.kr/culture/archives/535603" target="_blank" rel="noopener">2026 서울윈터페스티벌</a>
+    <a href="https://news.bizwatch.co.kr/article/real_estate/2026/06/10/0028" target="_blank" rel="noopener">안성~세종 고속도로 개통 일정</a>
+    <a href="https://www.sisul.or.kr/open_content/parking/guidance/fee_dust.jsp" target="_blank" rel="noopener">서울시설공단 공영주차장 요금</a>
+    <a href="https://mediahub.seoul.go.kr/archives/2000150" target="_blank" rel="noopener">서울시 공영주차장 급속충전기</a>
+    <a href="https://www.bizhankook.com/articles/12444.html" target="_blank" rel="noopener">세종로 공영주차장 충전기</a>
+  </div>
+</section>
+</main>
+
+<footer>Made for 박원 가족 · 2026. 12 · 일정·요금은 방문 전 각 기관 공지를 다시 확인하세요</footer>
+
+<script>
+/* ===================== 설정 ===================== */
+// 네이버 지도 Client ID (NCP Maps). 비워두면 오픈스트리트맵을 써요. 주소 뒤 ?naver=키 로도 지정 가능.
+const NAVER_KEY_ID = "";
+
+/* ===================== 데이터 ===================== */
+const C = {navy:'#16324f',teal:'#1f8a83',coral:'#e8604c',gold:'#e3a33b',green:'#2f9e5b',purple:'#7a5cc7',sky:'#3b82c4'};
+const P = {
+  home:  {name:'세종 (출발·도착)', short:'세종', lat:36.5040, lng:127.2652, color:C.navy, n:'집'},
+  rest:  {name:'안성휴게소 (서울방향)', short:'안성휴게소', lat:37.0005, lng:127.1735, color:C.gold, n:'☕'},
+  raim:  {name:'서울로봇인공지능과학관', short:'로봇과학관', lat:37.6527, lng:127.0503, color:C.teal, n:'1'},
+  ssc:   {name:'서울시립과학관', short:'시립과학관', lat:37.6402, lng:127.0768, color:C.green, n:'2'},
+  wed:   {name:'베뉴비안 웨딩홀', short:'베뉴비안', lat:37.5003, lng:126.9098, color:C.coral, n:'3'},
+  gwh:   {name:'광화문광장 · 세종로 공영주차장', short:'광화문', lat:37.5722, lng:126.9768, color:C.purple, n:'4'}
+};
+// 개략 경로 (실제 도로를 단순화)
+const LEGS = [
+  {id:'L1', from:'home', to:'rest', dep:420, arr:485, km:85, road:'세종 → 경부고속도로(서울방향)', color:C.navy,
+   path:[[36.5040,127.2652],[36.5480,127.2950],[36.6090,127.3330],[36.6500,127.3500],[36.7300,127.2700],[36.8200,127.1900],[36.9100,127.1600],[37.0005,127.1735]]},
+  {id:'L2', from:'rest', to:'raim', dep:500, arr:560, km:80, road:'안성 → 서울세종고속도로(구리방향) → 동부간선도로', color:C.navy,
+   path:[[37.0005,127.1735],[37.0300,127.2100],[37.0450,127.2800],[37.1500,127.2950],[37.2400,127.2700],[37.3300,127.2450],[37.4300,127.2000],[37.5200,127.1650],[37.5850,127.1300],[37.6100,127.0900],[37.6300,127.0650],[37.6527,127.0503]]},
+  {id:'L3', from:'raim', to:'ssc', dep:675, arr:690, km:5, road:'창동 → 하계동 (약 5km)', color:C.teal,
+   path:[[37.6527,127.0503],[37.6505,127.0570],[37.6460,127.0640],[37.6420,127.0710],[37.6402,127.0768]]},
+  {id:'L4', from:'ssc', to:'raim', dep:895, arr:910, km:5, road:'하계동 → 창동 (약 5km)', color:C.green,
+   path:[[37.6402,127.0768],[37.6420,127.0710],[37.6460,127.0640],[37.6505,127.0570],[37.6527,127.0503]]},
+  {id:'L5', from:'raim', to:'wed', dep:972, arr:1022, km:28, road:'동부간선 → 강변북로 → 여의도 → 신길', color:C.coral,
+   path:[[37.6527,127.0503],[37.6200,127.0610],[37.5850,127.0560],[37.5550,127.0450],[37.5400,127.0200],[37.5310,126.9900],[37.5280,126.9600],[37.5250,126.9350],[37.5130,126.9180],[37.5003,126.9098]]},
+  {id:'L6', from:'wed', to:'gwh', dep:1100, arr:1135, km:9, road:'여의도 → 마포대교 → 공덕 → 광화문', color:C.purple,
+   path:[[37.5003,126.9098],[37.5150,126.9250],[37.5300,126.9400],[37.5440,126.9510],[37.5600,126.9650],[37.5680,126.9730],[37.5722,126.9768]]},
+  {id:'L7', from:'gwh', to:'home', dep:1230, arr:1350, km:165, road:'광화문 → 경부고속도로(부산방향) → 세종', color:C.sky, dash:true,
+   path:[[37.5722,126.9768],[37.5400,126.9980],[37.5000,127.0250],[37.4600,127.0400],[37.3900,127.1000],[37.2600,127.1000],[37.1300,127.1000],[37.0005,127.1735],[36.8200,127.1900],[36.6500,127.3500],[36.5480,127.2950],[36.5040,127.2652]]}
+];
+// 체류(머무는 곳) 정보
+const STAYS = [
+  {at:'home', s:405, e:420, lbl:'출발 준비', ttl:'세종 출발', txt:'완충 상태로 07:00 출발해요. 경부고속도로를 타고 안성 방향으로 갑니다.'},
+  {at:'rest', s:485, e:500, lbl:'휴게소', ttl:'안성휴게소 휴식 (선택)', txt:'화장실·간식 15분. 배터리 50% 미만이면 급속 충전을 함께 해요.'},
+  {at:'raim', s:560, e:675, lbl:'체험 ①', ttl:'서울로봇인공지능과학관', txt:'09:30 개관 → 1층 자유관람 → 10:20 명찰 수령 → 10:30~11:10 예약 체험.'},
+  {at:'ssc',  s:690, e:895, lbl:'관람 + 점심', ttl:'서울시립과학관', txt:'다이나믹 토네이도 쇼, 지진 체험, 과자 특별전. 점심은 과학관 밖 식당에서.'},
+  {at:'raim', s:910, e:972, lbl:'체험 ②', ttl:'서울로봇인공지능과학관 (재방문)', txt:'15:20 명찰 수령 → 15:30~16:10 예약 체험. 끝나면 바로 출발!'},
+  {at:'wed',  s:1022, e:1100, lbl:'결혼식', ttl:'베뉴비안 웨딩홀', txt:'17:00 예식(60분 분리예식) 후 식사. 주차 1.5시간 무료.'},
+  {at:'gwh',  s:1135, e:1230, lbl:'겨울 축제', ttl:'광화문 서울윈터페스티벌', txt:'개막식 후반부·서울라이트 광화문·광화문 마켓. 주차하며 충전.'},
+  {at:'home', s:1350, e:1350, lbl:'도착', ttl:'세종 도착', txt:'수고 많았어요! 즐거운 하루 끝.'}
+];
+
+const TIMELINE = [
+  {t:'07:00', p:'home', h:'세종 출발', body:['집에서 <b>100% 완충</b> 후 출발해요.','경로: 경부고속도로 → 안성 → 서울세종고속도로(구리방향) → 동부간선도로'], tags:[['ev','충전 완료 후 출발']]},
+  {move:'약 85km · 1시간 5분', p:'rest'},
+  {t:'08:05', t2:'~08:20', p:'rest', h:'안성휴게소 (서울방향)', body:['화장실·간식 휴식 15분.','배터리 50% 미만이면 급속·초급속 충전기 이용.'], tags:[['ev','충전 선택']]},
+  {move:'약 80km · 1시간 · 서울세종고속도로 구리방향', p:'raim'},
+  {t:'09:20', t2:'~11:10', p:'raim', h:'서울로봇인공지능과학관', body:['09:30 개관과 함께 1층 자유관람 (로봇·AI 정원, 로봇개 시연).','<b>10:20</b> 1층 안내데스크에서 예약 확인·명찰 수령','<b>10:30~11:10 예약 체험 ①</b>'], tags:[['info','09:30 개관'],['ok','예약 완료']]},
+  {move:'약 5km · 15분', p:'ssc'},
+  {t:'11:30', t2:'~14:50', p:'ssc', h:'서울시립과학관', body:['상설전시 + 다이나믹 토네이도 쇼 + 지진 체험.','특별전 『겉은 바삭하게, 속은 과학으로』(과자 속 과학).','<b>12:30쯤 점심</b> — 관내 음식 반입 금지라 주변 식당 이용.'], tags:[['info','관람료 어린이 1,000원·성인 2,000원'],['warn','주차 공간 협소']]},
+  {move:'약 5km · 15분 (여유 있게 14:55 출발)', p:'raim'},
+  {t:'15:10', t2:'~16:10', p:'raim', h:'서울로봇인공지능과학관 (재방문)', body:['<b>15:20</b> 명찰 수령','<b>15:30~16:10 예약 체험 ②</b>','체험이 끝나면 <b>바로 출발</b>하세요.'], tags:[['ok','예약 완료']]},
+  {move:'약 28km · 45~55분 · 동부간선 → 강변북로 → 여의도', p:'wed', warn:true},
+  {t:'17:00', t2:'~18:15', p:'wed', h:'베뉴비안 웨딩홀 결혼식', body:['서울 영등포구 신길로 89 (신풍역 4번 출구 1분)','60분 분리예식 후 뷔페 식사.'], tags:[['warn','도착 빠듯 · 5~10분 지연 가능'],['info','주차 1.5시간 무료']]},
+  {move:'약 9km · 35분 (개막 당일 혼잡)', p:'gwh'},
+  {t:'19:00', t2:'~20:30', p:'gwh', h:'광화문 서울윈터페스티벌', body:['통합 개막식(18:00 시작) 후반부 · 빛 퍼레이드·점등 후 분위기.','서울라이트 광화문 미디어파사드, 광화문 마켓 구경.','세종로 공영주차장에 주차하며 충전.'], tags:[['ev','충전'],['warn','도로 통제·만차 가능']]},
+  {move:'약 165km · 2시간 (필요 시 안성휴게소 부산방향 충전)', p:'home'},
+  {t:'22:30', p:'home', h:'세종 도착', body:['수고 많았어요!'], tags:[]}
+];
+
+const PARKING = [
+  {p:'raim', rows:[['위치','서울 도봉구 마들로13길 56 (창동역 도보 5분)'],['주차','서울시립 사진미술관과 지하주차장 공유. 요금은 현장 확인'],['대안','창동역 공영주차장 (도봉구 창동 1-9)'],['충전','창동역 공영주차장 급속충전기 · 충전 시 1시간 주차 면제']]},
+  {p:'ssc', rows:[['위치','서울 노원구 한글비석로 160'],['주차','5분당 150원 · 3시간 반 이용 시 약 6,300원'],['주의','주차 공간이 적어 대중교통 권장 안내가 있어요. 오전에 도착하는 게 유리'],['충전','현장 확인 필요']]},
+  {p:'wed', rows:[['위치','서울 영등포구 신길로 89 (신풍역 4번 출구)'],['주차','300대 · 1.5시간 무료 · 이후 10분당 500원'],['팁','예식 후 식사까지 하면 1.5시간을 넘길 수 있어요. 주차 등록 잊지 마세요'],['충전','현장 확인 필요']]},
+  {p:'gwh', rows:[['위치','세종문화회관 옆 세종로 공영주차장 (지하 3개층)'],['요금','도심 1급지 · 5분당 300원 (서울시설공단)'],['충전','전기차 충전기 있음 · 공영주차장 충전 시 1시간 주차 면제'],['주의','개막 당일 만차 가능 · 녹색교통지역']]}
+];
+
+/* ===================== 유틸 ===================== */
+const pad=n=>String(n).padStart(2,'0');
+const fmt=m=>{m=Math.round(m);return pad(Math.floor(m/60)%24)+':'+pad(m%60)};
+function hav(a,b){const R=6371,t=Math.PI/180;const dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t;
+  const x=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+LEGS.forEach(L=>{L.cum=[0];for(let i=1;i<L.path.length;i++)L.cum.push(L.cum[i-1]+hav(L.path[i-1],L.path[i]));L.len=L.cum[L.cum.length-1];});
+function along(L,f){const d=f*L.len;let i=1;while(i<L.cum.length-1&&L.cum[i]<d)i++;
+  const a=L.path[i-1],b=L.path[i],seg=(L.cum[i]-L.cum[i-1])||1,u=Math.min(1,Math.max(0,(d-L.cum[i-1])/seg));
+  return {pt:[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u],idx:i};}
+function naverLink(p){return 'https://map.naver.com/p/search/'+encodeURIComponent(p.name.split(' · ')[0]);}
+function naverNav(p){return 'nmap://navigation?dlat='+p.lat+'&dlng='+p.lng+'&dname='+encodeURIComponent(p.short)+'&appname='+encodeURIComponent(location.hostname||'family-trip');}
+
+/* ===================== 애니메이션 타임라인 =====================
+   하루를 '장면'으로 나눠요: 이동(leg)은 거리 비례, 체류(stay)는 짧게 */
+const SCENES=[];
+(function build(){
+  const order=[STAYS[0],LEGS[0],STAYS[1],LEGS[1],STAYS[2],LEGS[2],STAYS[3],LEGS[3],STAYS[4],LEGS[4],STAYS[5],LEGS[5],STAYS[6],LEGS[6],STAYS[7]];
+  let t=0;
+  order.forEach(o=>{
+    const isLeg=!!o.path;
+    const dur=isLeg?Math.min(7,Math.max(2.6,1.6+Math.sqrt(o.km)*0.5)):2.2;
+    SCENES.push({type:isLeg?'leg':'stay',o,start:t,dur});t+=dur;
+  });
+  SCENES.total=t;
+})();
+
+/* ===================== 지도 어댑터 ===================== */
+let M=null, engine='leaflet';
+const params=new URLSearchParams(location.search);
+const naverKey=params.get('naver')||NAVER_KEY_ID;
+
+function pinHTML(p){return '<div style="position:relative"><div class="pin" style="background:'+p.color+'"><span>'+p.n+'</span></div><div class="pinlabel">'+p.short+'</div></div>';}
+const carHTML='<div class="car" id="carEl">🚙</div>';
+
+function makeLeaflet(){
+  const map=L.map('map',{zoomControl:true,attributionControl:true,preferCanvas:false});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+    {maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+  return {
+    map,
+    line(path,o){const base=L.polyline(path,{color:o.color,weight:o.w||5,opacity:o.op??1,dashArray:o.dash?'8 10':null,lineCap:'round'}).addTo(map);
+      return {set(p){base.setLatLngs(p)},el:base};},
+    marker(lat,lng,html,z,size){const ic=L.divIcon({html,className:'',iconSize:size||[34,34],iconAnchor:size?[size[0]/2,size[1]/2]:[6,34]});
+      const m=L.marker([lat,lng],{icon:ic,zIndexOffset:z||0}).addTo(map);return {set(a,b){m.setLatLng([a,b])}}},
+    fit(pts,pad){map.flyToBounds(L.latLngBounds(pts),{padding:[pad||40,pad||40],duration:1.0})},
+    fitNow(pts){map.fitBounds(L.latLngBounds(pts),{padding:[30,30]})},
+    pan(a,b){map.panTo([a,b],{animate:true,duration:0.4})}
+  };
+}
+function makeNaver(){
+  const map=new naver.maps.Map('map',{zoom:9,center:new naver.maps.LatLng(37.2,127.1),zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT}});
+  const LL=(a,b)=>new naver.maps.LatLng(a,b);
+  const bnds=pts=>{const b=new naver.maps.LatLngBounds(LL(pts[0][0],pts[0][1]),LL(pts[0][0],pts[0][1]));pts.forEach(p=>b.extend(LL(p[0],p[1])));return b;};
+  return {
+    map,
+    line(path,o){const pl=new naver.maps.Polyline({map,path:path.map(p=>LL(p[0],p[1])),strokeColor:o.color,strokeWeight:o.w||5,strokeOpacity:o.op??1,
+      strokeStyle:o.dash?'shortdash':'solid',strokeLineCap:'round',strokeLineJoin:'round'});
+      return {set(p){pl.setPath(p.map(q=>LL(q[0],q[1])))},el:pl};},
+    marker(lat,lng,html,z,size){const m=new naver.maps.Marker({map,position:LL(lat,lng),zIndex:z||1,
+      icon:{content:html,size:new naver.maps.Size(...(size||[34,34])),anchor:size?new naver.maps.Point(size[0]/2,size[1]/2):new naver.maps.Point(6,34)}});
+      return {set(a,b){m.setPosition(LL(a,b))}}},
+    fit(pts,pad){map.panToBounds?map.panToBounds(bnds(pts),{duration:700},{top:pad||40,right:pad||40,bottom:pad||40,left:pad||40}):map.fitBounds(bnds(pts))},
+    fitNow(pts){map.fitBounds(bnds(pts),{top:30,right:30,bottom:30,left:30})},
+    pan(a,b){map.panTo(LL(a,b),{duration:300})}
+  };
+}
+
+/* ===================== 그리기 ===================== */
+let ghosts=[],trails=[],car=null;
+function draw(){
+  const all=[];LEGS.forEach(L=>L.path.forEach(p=>all.push(p)));
+  LEGS.forEach(L=>{ghosts.push(M.line(L.path,{color:L.color,w:4,op:.22,dash:true}));});
+  LEGS.forEach(L=>{trails.push(M.line([L.path[0],L.path[0]],{color:L.color,w:6,op:.95,dash:!!L.dash}));});
+  Object.values(P).forEach(p=>M.marker(p.lat,p.lng,pinHTML(p),10));
+  car=M.marker(P.home.lat,P.home.lng,carHTML,1000,[40,40]);
+  M.fitNow(all);
+}
+
+/* ===================== 재생 제어 ===================== */
+let T=0, playing=false, speed=1, last=0, curScene=-1;
+const $=id=>document.getElementById(id);
+function sceneAt(t){for(let i=SCENES.length-1;i>=0;i--)if(t>=SCENES[i].start)return i;return 0;}
+function render(t){
+  t=Math.max(0,Math.min(SCENES.total,t));
+  const i=sceneAt(t), S=SCENES[i], f=Math.min(1,(t-S.start)/S.dur);
+  // trails
+  LEGS.forEach((L,k)=>{
+    const si=SCENES.findIndex(s=>s.o===L);
+    if(si<i) trails[k].set(L.path);
+    else if(si>i) trails[k].set([L.path[0],L.path[0]]);
+  });
+  let clockMin, carEl=document.getElementById('carEl');
+  if(S.type==='leg'){
+    const L=S.o, k=LEGS.indexOf(L), a=along(L,f);
+    trails[k].set(L.path.slice(0,a.idx).concat([a.pt]));
+    car.set(a.pt[0],a.pt[1]);
+    clockMin=L.dep+(L.arr-L.dep)*f;
+    if(carEl){carEl.classList.remove('stay');carEl.textContent='🚙';}
+    setNow('이동 중 · '+L.km+'km', P[L.from].short+' → '+P[L.to].short, L.road);
+  }else{
+    const st=S.o, p=P[st.at];
+    car.set(p.lat,p.lng);
+    clockMin=st.s+(st.e-st.s)*f;
+    if(carEl){carEl.classList.add('stay');carEl.textContent=st.at==='home'?'🏠':'📍';}
+    setNow(st.lbl+' · '+fmt(st.s)+'~'+fmt(st.e), st.ttl, st.txt);
+  }
+  if(i!==curScene){curScene=i;onScene(S);}
+  $('clock').textContent=fmt(clockMin);
+  $('prog').firstElementChild.style.width=(t/SCENES.total*100)+'%';
+}
+function setNow(l,t,x){$('nowLbl').textContent=l;$('nowTtl').textContent=t;$('nowTxt').textContent=x;}
+function onScene(S){
+  document.querySelectorAll('.legbtn').forEach(b=>b.classList.toggle('on',S.type==='leg'&&b.dataset.id===S.o.id));
+  if(!$('followChk').checked)return;
+  if(S.type==='leg'){M.fit(S.o.path,S.o.km>50?30:70);}
+  $('clockSub').textContent='12월 12일 토요일 · '+(S.type==='leg'?'이동 중':S.o.lbl);
+}
+function loop(ts){
+  if(!playing)return;
+  const dt=last?(ts-last)/1000:0;last=ts;
+  T+=dt*speed;
+  if(T>=SCENES.total){T=SCENES.total;render(T);pause();return;}
+  render(T);requestAnimationFrame(loop);
+}
+function play(){if(T>=SCENES.total){T=0;curScene=-1;}playing=true;last=0;$('playBtn').textContent='❚❚ 일시정지';requestAnimationFrame(loop);}
+function pause(){playing=false;$('playBtn').textContent='▶ 재생';}
+function seek(t){T=t;curScene=-1;render(T);}
+
+/* ===================== UI 구성 ===================== */
+function buildLegList(){
+  const box=$('legList');
+  box.innerHTML='<div style="font-size:12px;font-weight:700;color:var(--mute);padding:6px 10px">구간 바로가기</div>';
+  LEGS.forEach(L=>{
+    const b=document.createElement('button');b.className='legbtn';b.dataset.id=L.id;
+    b.innerHTML='<span class="sw" style="background:'+L.color+'"></span><span><b>'+fmt(L.dep)+' '+P[L.from].short+' → '+P[L.to].short+'</b><small>약 '+L.km+'km · '+(L.arr-L.dep)+'분 · '+L.road+'</small></span>';
+    b.onclick=()=>{const s=SCENES.find(x=>x.o===L);seek(s.start);onScene(s);if(!playing)play();};
+    box.appendChild(b);
+  });
+}
+function buildTimeline(){
+  const box=$('timeline');
+  TIMELINE.forEach(it=>{
+    const p=P[it.p];
+    const d=document.createElement('div');d.className='tl-item';
+    if(it.move){
+      d.innerHTML='<div class="tl-time"></div><div class="tl-rail"><div class="tl-dot move"></div></div><div class="tl-move">🚗 <b>'+it.move+'</b>'+(it.warn?' <span class="tag warn">빠듯</span>':'')+'</div>';
+    }else{
+      const tags=(it.tags||[]).map(t=>'<span class="tag '+t[0]+'">'+t[1]+'</span>').join('');
+      d.innerHTML='<div class="tl-time">'+it.t+(it.t2?'<small>'+it.t2+'</small>':'')+'</div>'+
+        '<div class="tl-rail"><div class="tl-dot" style="background:'+p.color+'">'+(p.n.length<=2&&/\d/.test(p.n)?p.n:'')+'</div></div>'+
+        '<div class="card tl-body"><h3>'+it.h+'</h3>'+it.body.map(x=>'<p>'+x+'</p>').join('')+(tags?'<div style="margin-top:8px">'+tags+'</div>':'')+
+        (it.p!=='home'?'<div class="navbtns"><a class="nv" href="'+naverNav(p)+'">N 네이버 길안내(앱)</a><a href="'+naverLink(p)+'" target="_blank" rel="noopener">네이버 지도에서 보기</a></div>':'')+'</div>';
+    }
+    box.appendChild(d);
+  });
+}
+function buildParking(){
+  const box=$('parking');
+  PARKING.forEach(x=>{const p=P[x.p];
+    const d=document.createElement('div');d.className='card pcard';
+    d.innerHTML='<h3><i style="background:'+p.color+'"></i>'+p.name+'</h3>'+x.rows.map(r=>'<div class="row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('')+
+      '<div class="navbtns"><a class="nv" href="'+naverNav(p)+'">N 길안내</a><a href="'+naverLink(p)+'" target="_blank" rel="noopener">지도 보기</a></div>';
+    box.appendChild(d);});
+}
+
+/* ===================== 시작 ===================== */
+function start(){
+  ghosts=[];trails=[];curScene=-1;
+  M = engine==='naver'?makeNaver():makeLeaflet();
+  $('engineNote').innerHTML = engine==='naver'
+    ? '🟢 네이버 지도로 표시 중 · 경로선은 개략 경로예요.'
+    : '🗺 오픈스트리트맵으로 표시 중 · 네이버 지도 API 키를 넣으면 네이버 지도로 바뀌어요 (아래 "지도 설정 안내"). 경로선은 개략 경로예요.';
+  draw();render(0);
+}
+buildLegList();buildTimeline();buildParking();
+$('playBtn').onclick=()=>playing?pause():play();
+$('resetBtn').onclick=()=>{pause();seek(0);const all=[];LEGS.forEach(L=>L.path.forEach(p=>all.push(p)));M.fit(all,30);};
+$('speedSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;$('speedSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
+$('prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*SCENES.total);};
+
+// 테마 토글
+(function(){let saved=null;try{saved=localStorage.getItem('trip-theme')}catch(e){}
+  if(saved)document.documentElement.dataset.theme=saved;
+  $('themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    const nx=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=nx;try{localStorage.setItem('trip-theme',nx)}catch(e){}};})();
+
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+(async function(){
+  if(naverKey){
+    try{
+      window.navermap_authFailure=function(){console.warn('네이버 지도 인증 실패 → OSM으로 전환');if(engine==='naver'){document.getElementById('map').innerHTML='';engine='leaflet';loadLeafletAndStart();}};
+      await loadScript('https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(naverKey));
+      if(window.naver&&naver.maps){engine='naver';start();return;}
+    }catch(e){console.warn('네이버 지도 로드 실패',e);}
+  }
+  loadLeafletAndStart();
+})();
+async function loadLeafletAndStart(){
+  if(!window.L) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js');
+  engine='leaflet';start();
+}
+</script>
+</body>
+</html>
